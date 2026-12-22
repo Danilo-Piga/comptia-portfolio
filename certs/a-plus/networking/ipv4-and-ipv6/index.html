@@ -160,6 +160,43 @@ input:focus-visible{outline:3px solid #ffffff;outline-offset:3px}
 </div>
 </div>
 </section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 20px">
+<article style="flex: 1 1 400px; min-width: 0; background: #ffffff; border-radius: 14px; overflow: hidden">
+<div style="height: 22px; background: #0a0a0a"></div>
+<div style="padding: clamp(20px, 2.6vw, 28px)">
+<h2 style="margin: 0 0 12px; font-size: 31px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 700">Who gets the message?</h2>
+<div style="overflow-x: auto">
+<table class="plain" style="width: 100%; min-width: 450px">
+<thead><tr><th scope="col" style="width: 26%; padding: 11px 14px 11px 0; border-bottom: 3px solid #0a0a0a; vertical-align: bottom">Type</th><th scope="col" style="width: 37%; padding: 11px 14px 11px 0; border-bottom: 3px solid #0a0a0a; vertical-align: bottom">Goes to</th><th scope="col" style="width: 37%; padding: 11px 0; border-bottom: 3px solid #0a0a0a; vertical-align: bottom">IPv4 example</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 700; vertical-align: top">Unicast</th><td style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">One device</td><td style="padding: 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">192.168.1.20</td></tr>
+<tr><th scope="row" style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 700; vertical-align: top">Broadcast</th><td style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">Everyone on the network</td><td style="padding: 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">255.255.255.255</td></tr>
+<tr><th scope="row" style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 700; vertical-align: top">Multicast</th><td style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">A group that has joined</td><td style="padding: 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">224.0.0.18</td></tr>
+</tbody>
+</table>
+</div><p style="margin: 14px 0 0; font-weight: 500; font-size: 16px; color: #4a4a48">IPv6 has no broadcast. It uses multicast instead.</p>
+</div>
+</article>
+<article style="flex: 1 1 460px; min-width: 0; background: #ffffff; border-radius: 14px; overflow: hidden">
+<div style="height: 22px; background: #0a0a0a"></div>
+<div style="padding: clamp(20px, 2.6vw, 28px)">
+<h2 style="margin: 0 0 12px; font-size: 31px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 700">The old address classes</h2>
+<div style="overflow-x: auto">
+<table class="plain" style="width: 100%; min-width: 600px">
+<thead><tr><th scope="col" style="width: 16%; padding: 11px 14px 11px 0; border-bottom: 3px solid #0a0a0a; vertical-align: bottom">Class</th><th scope="col" style="width: 26%; padding: 11px 14px 11px 0; border-bottom: 3px solid #0a0a0a; vertical-align: bottom">First number</th><th scope="col" style="width: 26%; padding: 11px 14px 11px 0; border-bottom: 3px solid #0a0a0a; vertical-align: bottom">Default mask</th><th scope="col" style="width: 32%; padding: 11px 0; border-bottom: 3px solid #0a0a0a; vertical-align: bottom">Made for</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 700; vertical-align: top">A</th><td style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">1 to 126</td><td style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">/8</td><td style="padding: 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">Very large networks</td></tr>
+<tr><th scope="row" style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 700; vertical-align: top">B</th><td style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">128 to 191</td><td style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">/16</td><td style="padding: 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">Medium networks</td></tr>
+<tr><th scope="row" style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 700; vertical-align: top">C</th><td style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">192 to 223</td><td style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">/24</td><td style="padding: 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">Small networks</td></tr>
+<tr><th scope="row" style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 700; vertical-align: top">D</th><td style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">224 to 239</td><td style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">None</td><td style="padding: 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">Multicast</td></tr>
+<tr><th scope="row" style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 700; vertical-align: top">E</th><td style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">240 to 255</td><td style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">None</td><td style="padding: 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">Reserved</td></tr>
+</tbody>
+</table>
+</div><p style="margin: 14px 0 0; font-weight: 500; font-size: 16px; color: #4a4a48">Replaced by CIDR in 1993, but people still say “a class C”. 127 is kept for loopback.</p>
+</div>
+</article>
+</section>
 <p style="margin: 0; font-size: 15px; font-weight: 500">Checked in December 2026 against RFC 1918, RFC 3927, RFC 4291 and RFC 5952.</p>
 
 <nav aria-label="Next topics" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px">

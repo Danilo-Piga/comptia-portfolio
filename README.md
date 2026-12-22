@@ -20,6 +20,16 @@ Danilo Piga's study notes, network tools and certification journey. Plain HTML, 
 
 Every link is relative, so the site also works at `YOUR-USERNAME.github.io` or on your own domain.
 
+## Updating the site later
+
+Copy the new files over the old ones, but keep your own `assets/contact.js`. Then run:
+
+```
+git add .
+git commit -m "Update the site"
+git push
+```
+
 ## See it on your computer first
 
 Double-clicking a page won't follow the folder links properly. Run a small local server from this folder instead:
@@ -47,7 +57,7 @@ The Contact section stays hidden until `assets/contact.js` has at least one link
 ```
 index.html                     Home
 certs/a-plus/<group>/<topic>/  20 A+ topic pages
-certs/network-plus/            Network+ plan
+certs/network-plus/            Network+ plan, and eight pages from CCNA study
 toolkit/                       Subnet calculator and data unit converter
 resources/                     Courses and practice sites
 assets/                        Scripts, fonts, badge and icon

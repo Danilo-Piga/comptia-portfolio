@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subnetting | Danilo Piga</title>
+<meta name="description" content="Splitting one big network into smaller ones, so less noise reaches every device.">
+<meta property="og:title" content="Subnetting | Danilo Piga">
+<meta property="og:description" content="Splitting one big network into smaller ones, so less noise reaches every device.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/fonts.css">
+<style>
+[hidden]{display:none!important}
+body{margin:0;background:#b5b5b3}
+a{color:inherit}a:hover{color:inherit;text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:3px solid #0b46c9;outline-offset:3px}
+.crt :focus-visible{outline-color:#ffffff}
+input::placeholder{color:#0d5a2c;opacity:1}
+.plain{border-collapse:separate;border-spacing:0;width:100%;text-align:left}
+.plain tbody tr:last-child td,.plain tbody tr:last-child th{border-bottom:0!important}
+@keyframes wipe{0%{transform:translateY(-100%)}45%,100%{transform:translateY(260%)}}
+@keyframes blink{0%,55%{opacity:1}56%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div style="--ph: #2dff7c; background: #b5b5b3; color: #0a0a0a; font-family: 'IBM Plex Sans', Helvetica, Arial, sans-serif; font-size: 17px; line-height: 1.45; padding: 24px clamp(16px, 2.5vw, 32px) 32px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+
+<header style="background: #0a0a0a; color: #ffffff; border-radius: 14px; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px">
+<a href="../../../" style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; padding: 8px 0">Danilo Piga</a>
+<nav aria-label="Breadcrumb" style="display: flex; flex-wrap: wrap; gap: 0 14px; font-size: 16px; font-weight: 600">
+<a href="../../../#certs" style="text-decoration: none; padding: 11px 0">Certifications</a><span aria-hidden="true" style="padding: 11px 0">&gt;</span>
+<a href="../../../certs/network-plus/" style="text-decoration: none; padding: 11px 0">Network+</a><span aria-hidden="true" style="padding: 11px 0">&gt;</span>
+<a href="../../../#certs" style="text-decoration: none; padding: 11px 0">In depth</a>
+</nav>
+</header>
+
+<section style="display: flex; flex-wrap: wrap; gap: 20px">
+<div style="flex: 1 1 340px; min-width: 0; background: #0b46c9; color: #ffffff; border-radius: 14px; padding: clamp(22px, 2.6vw, 32px); display: flex; flex-direction: column; justify-content: space-between; gap: 40px">
+<span aria-hidden="true" style="width: 60px; height: 60px; border-radius: 13px; background: #ffffff; color: #0b46c9; display: grid; place-items: center; font-size: 34px; font-weight: 700">+</span>
+<div>
+<h1 style="margin: 0; font-size: clamp(42px, 5vw, 72px); line-height: 1; letter-spacing: -0.04em; font-weight: 700">Subnetting</h1>
+<p style="margin: 16px 0 0; font-size: 19px; font-weight: 500; max-width: 420px">Splitting one big network into smaller ones, so less noise reaches every device.</p>
+</div>
+</div>
+<div class="crt" style="flex: 2 1 520px; min-width: 0; position: relative; overflow: hidden; border-radius: 14px; background: #030a05; color: var(--ph); padding: clamp(18px, 2.6vw, 32px); font-family: VT323, 'Courier New', monospace; font-size: 26px; line-height: 1.15; box-shadow: inset 0 0 90px #000000">
+<div data-live="screen" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 16px"><div style="border-bottom: 3px solid var(--ph); padding-bottom: 6px; text-transform: uppercase">Split 192.168.1.0/24:</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" data-on-click="0" style="flex: 1 1 130px; font: inherit; min-height: 52px; padding: 0 16px; background: transparent; color: var(--ph); border: 3px solid var(--ph); cursor: pointer">BACK</button>
+<button type="button" data-on-click="1" style="flex: 2 1 190px; font: inherit; min-height: 52px; padding: 0 16px; background: var(--ph); color: #030a05; border: 0; cursor: pointer">NEXT STEP</button>
+</div>
+<div aria-live="polite" style="min-height: 200px">
+<div style="font-family: 'IBM Plex Sans', Helvetica, Arial, sans-serif; color: #f4f7ea; font-size: clamp(34px, 4.2vw, 54px); line-height: 1.02; font-weight: 700; letter-spacing: -0.03em; text-shadow: 1.5px 0 #ff3b2f88, -1.5px 0 #2f7bff88">1 network</div>
+<div aria-hidden="true" style="height: 4px; background: #e8311f; margin: 14px 0 12px"></div>
+<div style="padding-bottom: 12px">254 devices fit. Everyone hears everyone’s broadcasts.</div>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; flex-wrap: wrap; gap: 0 16px"><dt style="flex: 0 0 150px; text-transform: uppercase; color: #9fd8b4">Mask</dt><dd style="margin: 0; flex: 1 1 240px; min-width: 0; overflow-wrap: anywhere">255.255.255.0</dd></div>
+<div style="display: flex; flex-wrap: wrap; gap: 0 16px"><dt style="flex: 0 0 150px; text-transform: uppercase; color: #9fd8b4">Bits borrowed</dt><dd style="margin: 0; flex: 1 1 240px; min-width: 0; overflow-wrap: anywhere">None</dd></div>
+</dl>
+</div>
+<div style="text-transform: uppercase">Step 1 of 5<span aria-hidden="true" style="display: inline-block; width: 12px; height: 20px; margin-left: 8px; vertical-align: -2px; background: var(--ph); animation: blink 1.1s infinite"></span></div></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: 2; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,0.26) 0 1px, transparent 1px 4px)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; z-index: 2; height: 40%; pointer-events: none; background: rgba(0,0,0,0.26); transform: translateY(-100%); animation: wipe 7s steps(26) 1s infinite"></div>
+</div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 20px">
+<article style="flex: 1 1 400px; min-width: 0; background: #ffffff; color: #0a0a0a; border-radius: 14px; overflow: hidden">
+<div style="height: 22px; background: #0a0a0a"></div><div style="padding: clamp(20px, 2.6vw, 28px)">
+<h2 style="margin: 0 0 12px; font-size: 31px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 700">Why split a network?</h2>
+<p style="margin: 0; padding: 12px 0; border-top: 1px solid #c9c9c6; font-weight: 500"><b>Less noise.</b> ARP and DHCP both broadcast. In a big network, every device has to listen.</p>
+<p style="margin: 0; padding: 12px 0; border-top: 1px solid #c9c9c6; font-weight: 500"><b>Better security.</b> You decide which subnets may talk to each other.</p>
+<p style="margin: 0; padding: 12px 0; border-top: 1px solid #c9c9c6; font-weight: 500"><b>Smaller problems.</b> A faulty or infected device only disturbs its own subnet.</p>
+</div>
+</article>
+<article style="flex: 1 1 400px; min-width: 0; background: #0b46c9; color: #ffffff; border-radius: 14px; overflow: hidden">
+<div style="padding: clamp(20px, 2.6vw, 28px)">
+<h2 style="margin: 0 0 12px; font-size: 31px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 700">The trick</h2>
+<p style="margin: 0; padding: 12px 0; border-top: 2px solid #ffffff; font-weight: 500"><b>Borrow bits from the host part.</b> Each one you take doubles the networks and roughly halves the devices.</p>
+<p style="margin: 0; padding: 12px 0; border-top: 2px solid #ffffff; font-weight: 500"><b>Learn this row.</b> 128, 64, 32, 16, 8, 4, 2, 1. It adds up to 255.</p>
+<p style="margin: 0; padding: 12px 0; border-top: 2px solid #ffffff; font-weight: 500"><b>Find the step.</b> Take the mask’s last number from 256. For 192, that is 64, so networks start every 64.</p>
+</div>
+</article>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 20px">
+<article style="flex: 1 1 100%; min-width: 0; background: #ffffff; border-radius: 14px; overflow: hidden">
+<div style="height: 22px; background: #0a0a0a"></div>
+<div style="padding: clamp(20px, 2.6vw, 28px)">
+<h2 style="margin: 0 0 6px; font-size: 31px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 700">Which network am I in?</h2>
+<p style="margin: 0 0 18px; font-weight: 500; max-width: 760px">Line up the address and the mask in binary. Keep a 1 only where both have a 1. That is called ANDing.</p>
+<div style="overflow-x: auto"><div style="min-width: 520px; background: #030a05; color: #2dff7c; border-radius: 10px; padding: 18px 20px; font-family: VT323, 'Courier New', monospace; font-size: 26px; line-height: 1.35"><div style="display: flex; gap: 20px"><span style="flex: 0 0 200px">Address, last part</span><span style="flex: 0 0 110px">130</span><span>1 0 0 0 0 0 1 0</span></div><div style="display: flex; gap: 20px"><span style="flex: 0 0 200px">Mask /26</span><span style="flex: 0 0 110px">192</span><span>1 1 0 0 0 0 0 0</span></div><div style="display: flex; gap: 20px"><span style="flex: 0 0 200px">Network</span><span style="flex: 0 0 110px">128</span><span>1 0 0 0 0 0 0 0</span></div></div></div><p style="margin: 16px 0 0; font-weight: 500; font-size: 16px; color: #4a4a48">So 192.168.1.130/26 belongs to the network 192.168.1.128.</p>
+</div>
+</article>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 20px">
+<article style="flex: 1 1 100%; min-width: 0; background: #ffc91a; color: #0a0a0a; border-radius: 14px; overflow: hidden">
+<div style="padding: clamp(20px, 2.6vw, 28px)">
+<h2 style="margin: 0 0 12px; font-size: 31px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 700">Try it yourself</h2>
+<a href="../../../toolkit/subnet-calculator/" style="display: flex; flex-wrap: wrap; align-items: baseline; align-content: center; gap: 2px 14px; min-height: 48px; box-sizing: border-box; padding: 12px 0; border-top: 2px solid #0a0a0a; text-decoration: none"><span style="flex: 0 0 auto; font-size: 19px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px">Subnet calculator</span><span style="font-weight: 500">Type any address and check your working</span></a>
+<a href="../../../certs/a-plus/networking/ipv4-and-ipv6/" style="display: flex; flex-wrap: wrap; align-items: baseline; align-content: center; gap: 2px 14px; min-height: 48px; box-sizing: border-box; padding: 12px 0; border-top: 2px solid #0a0a0a; text-decoration: none"><span style="flex: 0 0 auto; font-size: 19px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px">IPv4 and IPv6</span><span style="font-weight: 500">Private ranges and address types</span></a>
+</div>
+</article>
+</section>
+
+<section data-live="flashcards" style="background: #ffc91a; border-radius: 14px; overflow: hidden"><div style="padding: clamp(20px, 2.6vw, 32px)">
+<div style="display: flex; justify-content: space-between; gap: 16px; font-weight: 700; font-size: 19px"><h2 style="margin: 0; font-size: inherit">Flashcards</h2><span>1 of 4</span></div>
+<div aria-live="polite" style="min-height: 128px; padding-top: 18px"><div style="font-size: clamp(28px, 3.2vw, 42px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; max-width: 900px">How many usable addresses does a /26 have?</div><div style="font-size: 21px; font-weight: 600; padding-top: 12px; max-width: 900px"></div></div>
+</div>
+<div style="background: #0a0a0a; padding: 14px clamp(20px, 2.6vw, 32px); display: flex; flex-wrap: wrap; gap: 12px"><button type="button" data-on-click="0" style="font: inherit; font-weight: 700; min-height: 48px; padding: 0 22px; border: 0; border-radius: 9px; background: #ffc91a; color: #0a0a0a; cursor: pointer">Show answer</button><button type="button" data-on-click="1" style="font: inherit; font-weight: 700; min-height: 48px; padding: 0 22px; border: 2px solid #ffffff; border-radius: 9px; background: transparent; color: #ffffff; cursor: pointer">Next card</button></div></section>
+<p style="margin: 0; font-size: 15px; font-weight: 500">From my CCNA study, April 2026. The sums match my subnet calculator.</p>
+<nav aria-label="Next topics" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px">
+<a href="../../../certs/network-plus/switching/" style="text-decoration: none; background: #0a0a0a; color: #ffffff; border-radius: 14px; padding: 22px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 27px; line-height: 1.15; font-weight: 700; letter-spacing: -0.03em"><svg style="flex: 0 0 auto" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5"><path d="M28 15H4M14 4L4 15l10 11"></path></svg><span>Switching</span></a>
+<a href="../../../certs/network-plus/routing-and-backup-gateways/" style="text-decoration: none; background: #0a0a0a; color: #ffffff; border-radius: 14px; padding: 22px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 27px; line-height: 1.15; font-weight: 700; letter-spacing: -0.03em"><span>Routing and backup gateways</span><svg style="flex: 0 0 auto" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5"><path d="M2 15h24M16 4l10 11-10 11"></path></svg></a>
+</nav>
+</div>
+</div>
+
+<script type="text/template" id="view-screen">
+<div style="border-bottom: 3px solid var(--ph); padding-bottom: 6px; text-transform: uppercase">Split 192.168.1.0/24:</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" onClick="{{ back }}" style="flex: 1 1 130px; font: inherit; min-height: 52px; padding: 0 16px; background: transparent; color: var(--ph); border: 3px solid var(--ph); cursor: pointer">BACK</button>
+<button type="button" onClick="{{ fwd }}" style="flex: 2 1 190px; font: inherit; min-height: 52px; padding: 0 16px; background: var(--ph); color: #030a05; border: 0; cursor: pointer">{{ fwdLabel }}</button>
+</div>
+<div aria-live="polite" style="min-height: 200px">
+<sc-if value="{{ found }}">
+<div style="font-family: 'IBM Plex Sans', Helvetica, Arial, sans-serif; color: #f4f7ea; font-size: clamp(34px, 4.2vw, 54px); line-height: 1.02; font-weight: 700; letter-spacing: -0.03em; text-shadow: 1.5px 0 #ff3b2f88, -1.5px 0 #2f7bff88">{{ big }}</div>
+<div aria-hidden="true" style="height: 4px; background: #e8311f; margin: 14px 0 12px"></div>
+<div style="padding-bottom: 12px">{{ text }}</div>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{ facts }}" as="f">
+<div style="display: flex; flex-wrap: wrap; gap: 0 16px"><dt style="flex: 0 0 150px; text-transform: uppercase; color: #9fd8b4">{{ f.k }}</dt><dd style="margin: 0; flex: 1 1 240px; min-width: 0; overflow-wrap: anywhere">{{ f.v }}</dd></div>
+</sc-for>
+</dl>
+</sc-if>
+<sc-if value="{{ missing }}">
+<div style="text-transform: uppercase; color: #f4f7ea">Nothing found on this page.</div>
+<div>Pick one of the buttons above instead.</div>
+</sc-if>
+</div>
+<div style="text-transform: uppercase">{{ status }}<span aria-hidden="true" style="display: inline-block; width: 12px; height: 20px; margin-left: 8px; vertical-align: -2px; background: var(--ph); animation: blink 1.1s infinite"></span></div>
+</script>
+<script type="text/template" id="view-flashcards">
+<div style="padding: clamp(20px, 2.6vw, 32px)">
+<div style="display: flex; justify-content: space-between; gap: 16px; font-weight: 700; font-size: 19px"><h2 style="margin: 0; font-size: inherit">Flashcards</h2><span>{{ cardNo }}</span></div>
+<div aria-live="polite" style="min-height: 128px; padding-top: 18px"><div style="font-size: clamp(28px, 3.2vw, 42px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; max-width: 900px">{{ cardQ }}</div><div style="font-size: 21px; font-weight: 600; padding-top: 12px; max-width: 900px">{{ cardA }}</div></div>
+</div>
+<div style="background: #0a0a0a; padding: 14px clamp(20px, 2.6vw, 32px); display: flex; flex-wrap: wrap; gap: 12px"><button type="button" onClick="{{ flip }}" style="font: inherit; font-weight: 700; min-height: 48px; padding: 0 22px; border: 0; border-radius: 9px; background: #ffc91a; color: #0a0a0a; cursor: pointer">{{ flipLabel }}</button><button type="button" onClick="{{ next }}" style="font: inherit; font-weight: 700; min-height: 48px; padding: 0 22px; border: 2px solid #ffffff; border-radius: 9px; background: transparent; color: #ffffff; cursor: pointer">Next card</button></div>
+</script>
+<script>
+/* The lookup entries (e) and flashcards (q) for this page. Edit the words here. */
+const DATA = {
+  e: [
+    {"name":"/24","big":"1 network","text":"254 devices fit. Everyone hears everyone’s broadcasts.","facts":[["Mask","255.255.255.0"],["Bits borrowed","None"]]},
+    {"name":"/25","big":"2 networks","text":"126 devices in each. They start at .0 and .128.","facts":[["Mask","255.255.255.128"],["Bits borrowed","1"]]},
+    {"name":"/26","big":"4 networks","text":"62 devices in each. They start at .0, .64, .128 and .192.","facts":[["Mask","255.255.255.192"],["Bits borrowed","2"]]},
+    {"name":"/27","big":"8 networks","text":"30 devices in each. They start every 32 addresses.","facts":[["Mask","255.255.255.224"],["Bits borrowed","3"]]},
+    {"name":"/28","big":"16 networks","text":"14 devices in each. They start every 16 addresses.","facts":[["Mask","255.255.255.240"],["Bits borrowed","4"]]}
+  ],
+  q: [
+    ["How many usable addresses does a /26 have?","62."],
+    ["Borrow 3 bits from a /24. How many subnets?","Eight, each a /27."],
+    ["Which network is 192.168.1.130/26 in?","192.168.1.128."],
+    ["Do routers forward broadcasts?","No, not by default. That is why subnets keep them contained."]
+  ],
+  s: true
+};
+</script>
+<script src="../../../assets/site.js"></script>
+<script src="../../../assets/topic.js"></script>
+</body>
+</html>
