@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network tools | Danilo Piga</title>
+<meta name="description" content="The kit for making cables, finding cables and proving which one is broken.">
+<meta property="og:title" content="Network tools | Danilo Piga">
+<meta property="og:description" content="The kit for making cables, finding cables and proving which one is broken.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../../assets/fonts.css">
+<style>
+[hidden]{display:none!important}
+body{margin:0;background:#b5b5b3}
+a{color:inherit}a:hover{color:inherit;text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:3px solid #0b46c9;outline-offset:3px}
+.crt :focus-visible{outline-color:#ffffff}
+input::placeholder{color:#0d5a2c;opacity:1}
+.plain{border-collapse:separate;border-spacing:0;width:100%;text-align:left}
+.plain tbody tr:last-child td,.plain tbody tr:last-child th{border-bottom:0!important}
+@keyframes wipe{0%{transform:translateY(-100%)}45%,100%{transform:translateY(260%)}}
+@keyframes blink{0%,55%{opacity:1}56%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div style="--ph: #2dff7c; background: #b5b5b3; color: #0a0a0a; font-family: 'IBM Plex Sans', Helvetica, Arial, sans-serif; font-size: 17px; line-height: 1.45; padding: 24px clamp(16px, 2.5vw, 32px) 32px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+
+<header style="background: #0a0a0a; color: #ffffff; border-radius: 14px; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px">
+<a href="../../../../" style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; padding: 8px 0">Danilo Piga</a>
+<nav aria-label="Breadcrumb" style="display: flex; flex-wrap: wrap; gap: 0 14px; font-size: 16px; font-weight: 600">
+<a href="../../../../#certs" style="text-decoration: none; padding: 11px 0">Certifications</a><span aria-hidden="true" style="padding: 11px 0">&gt;</span>
+<a href="../../../../#certs" style="text-decoration: none; padding: 11px 0">CompTIA A+</a><span aria-hidden="true" style="padding: 11px 0">&gt;</span>
+<a href="../../../../#certs" style="text-decoration: none; padding: 11px 0">Tools</a>
+</nav>
+</header>
+
+<section style="display: flex; flex-wrap: wrap; gap: 20px">
+<div style="flex: 1 1 340px; min-width: 0; background: #ffc91a; color: #0a0a0a; border-radius: 14px; padding: clamp(22px, 2.6vw, 32px); display: flex; flex-direction: column; justify-content: space-between; gap: 40px">
+<span aria-hidden="true" style="width: 60px; height: 60px; border-radius: 13px; background: #0a0a0a; color: #ffc91a; display: grid; place-items: center; font-size: 34px; font-weight: 700">T</span>
+<div>
+<h1 style="margin: 0; font-size: clamp(42px, 5vw, 64px); line-height: 1; letter-spacing: -0.04em; font-weight: 700">Network tools</h1>
+<p style="margin: 16px 0 0; font-size: 19px; font-weight: 500; max-width: 420px">The kit for making cables, finding cables and proving which one is broken.</p>
+</div>
+</div>
+<div class="crt" style="flex: 2 1 520px; min-width: 0; position: relative; overflow: hidden; border-radius: 14px; background: #030a05; color: var(--ph); padding: clamp(18px, 2.6vw, 32px); font-family: VT323, 'Courier New', monospace; font-size: 26px; line-height: 1.15; box-shadow: inset 0 0 90px #000000">
+<div data-live="screen" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 16px"><label for="look" style="border-bottom: 3px solid var(--ph); padding-bottom: 6px; text-transform: uppercase">Look up a tool:</label>
+<input id="look" type="text" autocomplete="off" spellcheck="false" value="" data-on-input="0" placeholder="patch panel, wi-fi, port" style="font: inherit; font-size: 32px; color: #030a05; background: var(--ph); border: 0; border-radius: 0; height: 56px; padding: 0 14px; width: 100%; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" data-on-click="1" aria-pressed="true" style="font: inherit; font-size: 24px; min-height: 44px; padding: 0 11px; background: var(--ph); color: #030a05; border: 2px solid var(--ph); cursor: pointer">Crimper</button>
+<button type="button" data-on-click="2" aria-pressed="false" style="font: inherit; font-size: 24px; min-height: 44px; padding: 0 11px; background: transparent; color: var(--ph); border: 2px solid var(--ph); cursor: pointer">Stripper</button>
+<button type="button" data-on-click="3" aria-pressed="false" style="font: inherit; font-size: 24px; min-height: 44px; padding: 0 11px; background: transparent; color: var(--ph); border: 2px solid var(--ph); cursor: pointer">Punch-down</button>
+<button type="button" data-on-click="4" aria-pressed="false" style="font: inherit; font-size: 24px; min-height: 44px; padding: 0 11px; background: transparent; color: var(--ph); border: 2px solid var(--ph); cursor: pointer">Tester</button>
+<button type="button" data-on-click="5" aria-pressed="false" style="font: inherit; font-size: 24px; min-height: 44px; padding: 0 11px; background: transparent; color: var(--ph); border: 2px solid var(--ph); cursor: pointer">Toner probe</button>
+<button type="button" data-on-click="6" aria-pressed="false" style="font: inherit; font-size: 24px; min-height: 44px; padding: 0 11px; background: transparent; color: var(--ph); border: 2px solid var(--ph); cursor: pointer">Wi-Fi analyser</button>
+<button type="button" data-on-click="7" aria-pressed="false" style="font: inherit; font-size: 24px; min-height: 44px; padding: 0 11px; background: transparent; color: var(--ph); border: 2px solid var(--ph); cursor: pointer">Loopback</button>
+<button type="button" data-on-click="8" aria-pressed="false" style="font: inherit; font-size: 24px; min-height: 44px; padding: 0 11px; background: transparent; color: var(--ph); border: 2px solid var(--ph); cursor: pointer">Tap</button>
+<button type="button" data-on-click="9" aria-pressed="false" style="font: inherit; font-size: 24px; min-height: 44px; padding: 0 11px; background: transparent; color: var(--ph); border: 2px solid var(--ph); cursor: pointer">Port mirror</button>
+</div>
+<div aria-live="polite" style="min-height: 200px">
+<div style="font-family: 'IBM Plex Sans', Helvetica, Arial, sans-serif; color: #f4f7ea; font-size: clamp(34px, 4.2vw, 54px); line-height: 1.02; font-weight: 700; letter-spacing: -0.03em; text-shadow: 1.5px 0 #ff3b2f88, -1.5px 0 #2f7bff88">Crimper</div>
+<div aria-hidden="true" style="height: 4px; background: #e8311f; margin: 14px 0 12px"></div>
+<div style="padding-bottom: 12px">Presses a plug onto the end of a cable and pushes the contacts through the wires.</div>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; flex-wrap: wrap; gap: 0 16px"><dt style="flex: 0 0 150px; text-transform: uppercase; color: #9fd8b4">Use it to</dt><dd style="margin: 0; flex: 1 1 240px; min-width: 0; overflow-wrap: anywhere">Make network cables</dd></div>
+</dl>
+</div>
+<div style="text-transform: uppercase">Ready<span aria-hidden="true" style="display: inline-block; width: 12px; height: 20px; margin-left: 8px; vertical-align: -2px; background: var(--ph); animation: blink 1.1s infinite"></span></div></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: 2; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,0.26) 0 1px, transparent 1px 4px)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; z-index: 2; height: 40%; pointer-events: none; background: rgba(0,0,0,0.26); transform: translateY(-100%); animation: wipe 7s steps(26) 1s infinite"></div>
+</div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 20px">
+<article style="flex: 3 1 500px; min-width: 0; background: #ffffff; border-radius: 14px; overflow: hidden">
+<div style="height: 22px; background: #0a0a0a"></div>
+<div style="padding: clamp(20px, 2.6vw, 28px)">
+<h2 style="margin: 0 0 12px; font-size: 31px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 700">Which tool for the job?</h2>
+<div style="overflow-x: auto">
+<table class="plain" style="width: 100%; min-width: 300px">
+<thead><tr><th scope="col" style="width: 58%; padding: 11px 14px 11px 0; border-bottom: 3px solid #0a0a0a; vertical-align: bottom">The problem</th><th scope="col" style="width: 42%; padding: 11px 0; border-bottom: 3px solid #0a0a0a; vertical-align: bottom">Reach for</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 700; vertical-align: top">A new cable has no plugs on it</th><td style="padding: 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">Stripper, then crimper</td></tr>
+<tr><th scope="row" style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 700; vertical-align: top">Nobody knows where a cable goes</th><td style="padding: 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">Toner probe</td></tr>
+<tr><th scope="row" style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 700; vertical-align: top">A cable looks fine but does not work</th><td style="padding: 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">Cable tester</td></tr>
+<tr><th scope="row" style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 700; vertical-align: top">Wi-Fi is slow in one room</th><td style="padding: 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">Wi-Fi analyser</td></tr>
+<tr><th scope="row" style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 700; vertical-align: top">Is it the port or the network?</th><td style="padding: 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">Loopback plug</td></tr>
+<tr><th scope="row" style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 700; vertical-align: top">You need to see the traffic itself</th><td style="padding: 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">Tap or port mirror</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</article>
+<article style="flex: 2 1 340px; min-width: 0; background: #0b46c9; color: #ffffff; border-radius: 14px; overflow: hidden">
+<div style="padding: clamp(20px, 2.6vw, 28px)">
+<h2 style="margin: 0 0 12px; font-size: 31px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 700">Good habits</h2>
+<p style="margin: 0; padding: 12px 0; border-top: 2px solid #ffffff; font-weight: 500"><b>Keep the twists</b> right up to the connector. They block interference.</p>
+<p style="margin: 0; padding: 12px 0; border-top: 2px solid #ffffff; font-weight: 500"><b>Label both ends</b> before you need to know.</p>
+<p style="margin: 0; padding: 12px 0; border-top: 2px solid #ffffff; font-weight: 500"><b>Test every cable you make,</b> even when it looks perfect.</p>
+<p style="margin: 0; padding: 12px 0; border-top: 2px solid #ffffff; font-weight: 500"><b>Practise on scrap cable.</b> It takes a few tries to get right.</p>
+</div>
+</article>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 20px">
+<article style="flex: 1 1 100%; min-width: 0; background: #ffffff; border-radius: 14px; overflow: hidden">
+<div style="height: 22px; background: #0a0a0a"></div>
+<div style="padding: clamp(20px, 2.6vw, 28px)">
+<h2 style="margin: 0 0 6px; font-size: 31px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 700">T568B wiring order</h2>
+<p style="margin: 0 0 18px; font-weight: 500; max-width: 760px">Hold the plug with the clip facing away from you and the contacts at the top. Pin 1 is on the left.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); gap: 12px"><div style="text-align: center; min-width: 0"><div aria-hidden="true" style="height: 92px; border: 2px solid #0a0a0a; border-radius: 5px; background: repeating-linear-gradient(135deg, #ffffff 0 9px, #ff7a1a 9px 18px)"></div><div style="font-size: 22px; font-weight: 700; padding-top: 8px">1</div><div style="font-size: 15px; line-height: 1.25; font-weight: 500">White / orange</div></div><div style="text-align: center; min-width: 0"><div aria-hidden="true" style="height: 92px; border: 2px solid #0a0a0a; border-radius: 5px; background: #ff7a1a"></div><div style="font-size: 22px; font-weight: 700; padding-top: 8px">2</div><div style="font-size: 15px; line-height: 1.25; font-weight: 500">Orange</div></div><div style="text-align: center; min-width: 0"><div aria-hidden="true" style="height: 92px; border: 2px solid #0a0a0a; border-radius: 5px; background: repeating-linear-gradient(135deg, #ffffff 0 9px, #0a7d3c 9px 18px)"></div><div style="font-size: 22px; font-weight: 700; padding-top: 8px">3</div><div style="font-size: 15px; line-height: 1.25; font-weight: 500">White / green</div></div><div style="text-align: center; min-width: 0"><div aria-hidden="true" style="height: 92px; border: 2px solid #0a0a0a; border-radius: 5px; background: #0b46c9"></div><div style="font-size: 22px; font-weight: 700; padding-top: 8px">4</div><div style="font-size: 15px; line-height: 1.25; font-weight: 500">Blue</div></div><div style="text-align: center; min-width: 0"><div aria-hidden="true" style="height: 92px; border: 2px solid #0a0a0a; border-radius: 5px; background: repeating-linear-gradient(135deg, #ffffff 0 9px, #0b46c9 9px 18px)"></div><div style="font-size: 22px; font-weight: 700; padding-top: 8px">5</div><div style="font-size: 15px; line-height: 1.25; font-weight: 500">White / blue</div></div><div style="text-align: center; min-width: 0"><div aria-hidden="true" style="height: 92px; border: 2px solid #0a0a0a; border-radius: 5px; background: #0a7d3c"></div><div style="font-size: 22px; font-weight: 700; padding-top: 8px">6</div><div style="font-size: 15px; line-height: 1.25; font-weight: 500">Green</div></div><div style="text-align: center; min-width: 0"><div aria-hidden="true" style="height: 92px; border: 2px solid #0a0a0a; border-radius: 5px; background: repeating-linear-gradient(135deg, #ffffff 0 9px, #7a4a1e 9px 18px)"></div><div style="font-size: 22px; font-weight: 700; padding-top: 8px">7</div><div style="font-size: 15px; line-height: 1.25; font-weight: 500">White / brown</div></div><div style="text-align: center; min-width: 0"><div aria-hidden="true" style="height: 92px; border: 2px solid #0a0a0a; border-radius: 5px; background: #7a4a1e"></div><div style="font-size: 22px; font-weight: 700; padding-top: 8px">8</div><div style="font-size: 15px; line-height: 1.25; font-weight: 500">Brown</div></div></div>
+<p style="margin: 18px 0 0; font-weight: 500">T568A swaps the orange and green pairs. Use the same order at both ends for a normal cable.</p>
+</div>
+</article>
+</section>
+
+<section data-live="flashcards" style="background: #ffc91a; border-radius: 14px; overflow: hidden"><div style="padding: clamp(20px, 2.6vw, 32px)">
+<div style="display: flex; justify-content: space-between; gap: 16px; font-weight: 700; font-size: 19px"><h2 style="margin: 0; font-size: inherit">Flashcards</h2><span>1 of 5</span></div>
+<div aria-live="polite" style="min-height: 128px; padding-top: 18px"><div style="font-size: clamp(28px, 3.2vw, 42px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; max-width: 900px">Which tool finds one cable in a messy bundle?</div><div style="font-size: 21px; font-weight: 600; padding-top: 12px; max-width: 900px"></div></div>
+</div>
+<div style="background: #0a0a0a; padding: 14px clamp(20px, 2.6vw, 32px); display: flex; flex-wrap: wrap; gap: 12px"><button type="button" data-on-click="0" style="font: inherit; font-weight: 700; min-height: 48px; padding: 0 22px; border: 0; border-radius: 9px; background: #ffc91a; color: #0a0a0a; cursor: pointer">Show answer</button><button type="button" data-on-click="1" style="font: inherit; font-weight: 700; min-height: 48px; padding: 0 22px; border: 2px solid #ffffff; border-radius: 9px; background: transparent; color: #ffffff; cursor: pointer">Next card</button></div></section>
+<p style="margin: 0; font-size: 15px; font-weight: 500">Matches the networking tools in CompTIA A+ Core 1 (220-1201), objective 2.8.</p>
+<nav aria-label="Next topics" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px">
+<a href="../../../../certs/a-plus/wireless-mobile/mobile-device-networks/" style="text-decoration: none; background: #0a0a0a; color: #ffffff; border-radius: 14px; padding: 22px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 27px; line-height: 1.15; font-weight: 700; letter-spacing: -0.03em"><svg style="flex: 0 0 auto" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5"><path d="M28 15H4M14 4L4 15l10 11"></path></svg><span>Mobile device networks</span></a>
+<a href="../../../../certs/a-plus/troubleshooting/problem-solving/" style="text-decoration: none; background: #0a0a0a; color: #ffffff; border-radius: 14px; padding: 22px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 27px; line-height: 1.15; font-weight: 700; letter-spacing: -0.03em"><span>Problem solving methodology</span><svg style="flex: 0 0 auto" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5"><path d="M2 15h24M16 4l10 11-10 11"></path></svg></a>
+</nav>
+</div>
+</div>
+
+<script type="text/template" id="view-screen">
+<label for="look" style="border-bottom: 3px solid var(--ph); padding-bottom: 6px; text-transform: uppercase">Look up a tool:</label>
+<input id="look" type="text" autocomplete="off" spellcheck="false" value="{{ q }}" onInput="{{ setQ }}" placeholder="patch panel, wi-fi, port" style="font: inherit; font-size: 32px; color: #030a05; background: var(--ph); border: 0; border-radius: 0; height: 56px; padding: 0 14px; width: 100%; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ chips }}" as="c">
+<button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="font: inherit; font-size: 24px; min-height: 44px; padding: 0 11px; background: {{ c.bg }}; color: {{ c.fg }}; border: 2px solid var(--ph); cursor: pointer">{{ c.name }}</button>
+</sc-for>
+</div>
+<div aria-live="polite" style="min-height: 200px">
+<sc-if value="{{ found }}">
+<div style="font-family: 'IBM Plex Sans', Helvetica, Arial, sans-serif; color: #f4f7ea; font-size: clamp(34px, 4.2vw, 54px); line-height: 1.02; font-weight: 700; letter-spacing: -0.03em; text-shadow: 1.5px 0 #ff3b2f88, -1.5px 0 #2f7bff88">{{ big }}</div>
+<div aria-hidden="true" style="height: 4px; background: #e8311f; margin: 14px 0 12px"></div>
+<div style="padding-bottom: 12px">{{ text }}</div>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{ facts }}" as="f">
+<div style="display: flex; flex-wrap: wrap; gap: 0 16px"><dt style="flex: 0 0 150px; text-transform: uppercase; color: #9fd8b4">{{ f.k }}</dt><dd style="margin: 0; flex: 1 1 240px; min-width: 0; overflow-wrap: anywhere">{{ f.v }}</dd></div>
+</sc-for>
+</dl>
+</sc-if>
+<sc-if value="{{ missing }}">
+<div style="text-transform: uppercase; color: #f4f7ea">Nothing found on this page.</div>
+<div>Pick one of the buttons above instead.</div>
+</sc-if>
+</div>
+<div style="text-transform: uppercase">{{ status }}<span aria-hidden="true" style="display: inline-block; width: 12px; height: 20px; margin-left: 8px; vertical-align: -2px; background: var(--ph); animation: blink 1.1s infinite"></span></div>
+</script>
+<script type="text/template" id="view-flashcards">
+<div style="padding: clamp(20px, 2.6vw, 32px)">
+<div style="display: flex; justify-content: space-between; gap: 16px; font-weight: 700; font-size: 19px"><h2 style="margin: 0; font-size: inherit">Flashcards</h2><span>{{ cardNo }}</span></div>
+<div aria-live="polite" style="min-height: 128px; padding-top: 18px"><div style="font-size: clamp(28px, 3.2vw, 42px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; max-width: 900px">{{ cardQ }}</div><div style="font-size: 21px; font-weight: 600; padding-top: 12px; max-width: 900px">{{ cardA }}</div></div>
+</div>
+<div style="background: #0a0a0a; padding: 14px clamp(20px, 2.6vw, 32px); display: flex; flex-wrap: wrap; gap: 12px"><button type="button" onClick="{{ flip }}" style="font: inherit; font-weight: 700; min-height: 48px; padding: 0 22px; border: 0; border-radius: 9px; background: #ffc91a; color: #0a0a0a; cursor: pointer">{{ flipLabel }}</button><button type="button" onClick="{{ next }}" style="font: inherit; font-weight: 700; min-height: 48px; padding: 0 22px; border: 2px solid #ffffff; border-radius: 9px; background: transparent; color: #ffffff; cursor: pointer">Next card</button></div>
+</script>
+<script>
+/* The lookup entries (e) and flashcards (q) for this page. Edit the words here. */
+const DATA = {
+  e: [
+    {"name":"Crimper","big":"Crimper","text":"Presses a plug onto the end of a cable and pushes the contacts through the wires.","facts":[["Use it to","Make network cables"]]},
+    {"name":"Stripper","big":"Cable stripper","text":"Removes the outer jacket without nicking the wires inside.","facts":[["Use it","Before crimping or punching down"]]},
+    {"name":"Punch-down","big":"Punch-down tool","text":"Pushes each wire into a block and trims the end in one go.","facts":[["Use it for","Patch panels and wall sockets"],["Blocks","66 and 110"]]},
+    {"name":"Tester","big":"Cable tester","text":"Checks that every wire reaches the right pin at the other end.","facts":[["Finds","Breaks and crossed wires"],["Cannot find","Interference or weak signal"]]},
+    {"name":"Toner probe","big":"Tone generator and probe","text":"Puts a sound on one end of a cable so you can follow it to the other.","facts":[["Use it to","Find one cable among hundreds"]]},
+    {"name":"Wi-Fi analyser","big":"Wi-Fi analyser","text":"Shows nearby networks, their channels and signal strength.","facts":[["Finds","Crowded channels and dead spots"]]},
+    {"name":"Loopback","big":"Loopback plug","text":"Sends a port’s signal straight back to itself.","facts":[["Use it to","Prove whether the port works"]]},
+    {"name":"Tap","big":"Network tap","text":"Sits in the middle of a link and copies traffic to another device.","facts":[["Use it to","Capture packets"]]},
+    {"name":"Port mirror","big":"Port mirror","text":"A switch setting that copies traffic from one port to another. Also called SPAN.","facts":[["Needs","A managed switch, but no extra hardware"]]}
+  ],
+  q: [
+    ["Which tool finds one cable in a messy bundle?","A tone generator and probe."],
+    ["Which tool checks for crossed wires?","A cable tester."],
+    ["Which tool puts wires into a patch panel?","A punch-down tool."],
+    ["What does a loopback plug test?","Whether a port can send and receive."],
+    ["What is another name for port mirroring?","SPAN, switched port analyser."]
+  ],
+  s: false
+};
+</script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/topic.js"></script>
+</body>
+</html>

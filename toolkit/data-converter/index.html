@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data unit converter | Danilo Piga</title>
+<meta name="description" content="Bits or bytes, thousands or 1,024s. See what a file, drive or connection really comes to.">
+<meta property="og:title" content="Data unit converter | Danilo Piga">
+<meta property="og:description" content="Bits or bytes, thousands or 1,024s. See what a file, drive or connection really comes to.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/fonts.css">
+<style>
+[hidden]{display:none!important}
+body{margin:0;background:#b5b5b3}
+a{color:inherit}a:hover{color:inherit;text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #0b46c9;outline-offset:3px}
+.crt :focus-visible{outline-color:#ffffff}
+.units{border-collapse:separate;border-spacing:0;width:100%;text-align:left}
+.units tbody tr:last-child td,.units tbody tr:last-child th{border-bottom:0!important}
+option,optgroup{background:#ffffff;color:#0a0a0a;font-family:'IBM Plex Sans',Arial,sans-serif;font-size:17px}
+@keyframes wipe{0%{transform:translateY(-100%)}45%,100%{transform:translateY(260%)}}
+@keyframes blink{0%,55%{opacity:1}56%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div style="--ph: #2dff7c; background: #b5b5b3; color: #0a0a0a; font-family: 'IBM Plex Sans', Helvetica, Arial, sans-serif; font-size: 17px; line-height: 1.45; padding: 24px clamp(16px, 2.5vw, 32px) 32px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+
+<header style="background: #0a0a0a; color: #ffffff; border-radius: 14px; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px">
+<a href="../../" style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; padding: 8px 0">Danilo Piga</a>
+<nav aria-label="Toolkit" style="display: flex; flex-wrap: wrap; gap: 0 22px; font-size: 16px; font-weight: 600">
+<a href="../../" style="text-decoration: none; padding: 11px 0">Home</a>
+<a href="../../certs/a-plus/networking/port-numbers/" style="text-decoration: none; padding: 11px 0">Port numbers</a>
+<a href="../../toolkit/subnet-calculator/" style="text-decoration: none; padding: 11px 0">Subnet calculator</a>
+</nav>
+</header>
+
+<section style="display: flex; flex-wrap: wrap; gap: 20px">
+<div style="flex: 1 1 320px; min-width: 0; background: #0a7d3c; color: #ffffff; border-radius: 14px; padding: clamp(22px, 2.6vw, 32px); display: flex; flex-direction: column; justify-content: space-between; gap: 32px">
+<div>
+<h1 style="margin: 0; font-size: clamp(44px, 5.4vw, 66px); line-height: 0.98; letter-spacing: -0.04em; font-weight: 700">Data unit converter</h1>
+<p style="margin: 16px 0 0; font-size: 19px; font-weight: 500; max-width: 400px">Bits or bytes, thousands or 1,024s. See what a file, drive or connection really comes to.</p>
+</div>
+<div>
+<div style="font-weight: 700; padding-bottom: 10px">Try one</div>
+<div data-live="examples" style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" data-on-click="0" style="font: inherit; font-weight: 700; min-height: 44px; padding: 0 16px; border: 0; border-radius: 9px; background: #0a0a0a; color: #ffffff; cursor: pointer">1 TB drive</button>
+<button type="button" data-on-click="1" style="font: inherit; font-weight: 700; min-height: 44px; padding: 0 16px; border: 0; border-radius: 9px; background: #0a0a0a; color: #ffffff; cursor: pointer">16 GiB memory</button>
+<button type="button" data-on-click="2" style="font: inherit; font-weight: 700; min-height: 44px; padding: 0 16px; border: 0; border-radius: 9px; background: #0a0a0a; color: #ffffff; cursor: pointer">100 Mbit</button>
+<button type="button" data-on-click="3" style="font: inherit; font-weight: 700; min-height: 44px; padding: 0 16px; border: 0; border-radius: 9px; background: #0a0a0a; color: #ffffff; cursor: pointer">4.7 GB DVD</button>
+</div>
+</div>
+</div>
+<div class="crt" style="flex: 2 1 520px; min-width: 0; position: relative; overflow: hidden; border-radius: 14px; background: #030a05; color: var(--ph); padding: clamp(18px, 2.6vw, 32px); font-family: VT323, 'Courier New', monospace; font-size: 26px; line-height: 1.15; box-shadow: inset 0 0 90px #000000">
+<div data-live="screen" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 16px"><div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px">
+<div style="flex: 2 1 170px; min-width: 0"><label for="amt" style="display: block; text-transform: uppercase; padding-bottom: 6px">Amount</label><input id="amt" type="text" inputmode="decimal" autocomplete="off" value="1" data-on-input="0" style="width: 100%; font: inherit; font-size: 34px; color: #030a05; background: var(--ph); border: 0; border-radius: 0; height: 56px; padding: 0 14px; box-sizing: border-box"></div>
+<div style="flex: 1 1 130px; min-width: 0"><label for="from" style="display: block; text-transform: uppercase; padding-bottom: 6px">From</label><select id="from" value="TB" data-on-change="1" style="width: 100%; font: inherit; font-size: 32px; color: var(--ph); background: #030a05; border: 3px solid var(--ph); border-radius: 0; height: 56px; padding: 0 8px; box-sizing: border-box"><optgroup label="Bytes, decimal"><option value="B">B</option><option value="kB">kB</option><option value="MB">MB</option><option value="GB">GB</option><option value="TB">TB</option></optgroup><optgroup label="Bytes, binary"><option value="KiB">KiB</option><option value="MiB">MiB</option><option value="GiB">GiB</option><option value="TiB">TiB</option></optgroup><optgroup label="Bits"><option value="bit">bit</option><option value="kbit">kbit</option><option value="Mbit">Mbit</option><option value="Gbit">Gbit</option></optgroup></select></div>
+<button type="button" data-on-click="2" aria-label="Swap the two units" style="flex: none; width: 56px; height: 56px; background: transparent; color: var(--ph); border: 3px solid var(--ph); padding: 0; display: grid; place-items: center; cursor: pointer"><svg width="32" height="28" viewBox="0 0 32 28" aria-hidden="true" fill="currentColor"><path d="M2 6h20V0h4v4h4v8h-4v4h-4v-6H2zM30 22H10v6H6v-4H2v-8h4v-4h4v6h20z"></path></svg></button>
+<div style="flex: 1 1 130px; min-width: 0"><label for="to" style="display: block; text-transform: uppercase; padding-bottom: 6px">To</label><select id="to" value="GiB" data-on-change="3" style="width: 100%; font: inherit; font-size: 32px; color: var(--ph); background: #030a05; border: 3px solid var(--ph); border-radius: 0; height: 56px; padding: 0 8px; box-sizing: border-box"><optgroup label="Bytes, decimal"><option value="B">B</option><option value="kB">kB</option><option value="MB">MB</option><option value="GB">GB</option><option value="TB">TB</option></optgroup><optgroup label="Bytes, binary"><option value="KiB">KiB</option><option value="MiB">MiB</option><option value="GiB">GiB</option><option value="TiB">TiB</option></optgroup><optgroup label="Bits"><option value="bit">bit</option><option value="kbit">kbit</option><option value="Mbit">Mbit</option><option value="Gbit">Gbit</option></optgroup></select></div>
+</div>
+<div aria-live="polite" style="min-height: 276px">
+<div style="font-family: 'IBM Plex Sans', Helvetica, Arial, sans-serif; color: #f4f7ea; font-size: clamp(40px, 5.6vw, 72px); line-height: 1.05; font-weight: 700; letter-spacing: -0.04em; overflow-wrap: anywhere; text-shadow: 1.5px 0 #ff3b2f88, -1.5px 0 #2f7bff88">931.3226 GiB</div>
+<div aria-hidden="true" style="height: 4px; background: #e8311f; margin: 14px 0 12px"></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px 28px">
+<div><div style="text-transform: uppercase; color: #9fd8b4; font-size: 24px; padding-bottom: 4px">Decimal</div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 27px"><span style="overflow-wrap: anywhere">1,000,000,000</span><span style="flex: none; color: #9fd8b4">kB</span></div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 27px"><span style="overflow-wrap: anywhere">1,000,000</span><span style="flex: none; color: #9fd8b4">MB</span></div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 27px"><span style="overflow-wrap: anywhere">1,000</span><span style="flex: none; color: #9fd8b4">GB</span></div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 27px"><span style="overflow-wrap: anywhere">1</span><span style="flex: none; color: #9fd8b4">TB</span></div></div>
+<div><div style="text-transform: uppercase; color: #9fd8b4; font-size: 24px; padding-bottom: 4px">Binary</div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 27px"><span style="overflow-wrap: anywhere">976,562,500</span><span style="flex: none; color: #9fd8b4">KiB</span></div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 27px"><span style="overflow-wrap: anywhere">953,674.32</span><span style="flex: none; color: #9fd8b4">MiB</span></div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 27px"><span style="overflow-wrap: anywhere">931.3226</span><span style="flex: none; color: #9fd8b4">GiB</span></div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 27px"><span style="overflow-wrap: anywhere">0.9095</span><span style="flex: none; color: #9fd8b4">TiB</span></div></div>
+<div><div style="text-transform: uppercase; color: #9fd8b4; font-size: 24px; padding-bottom: 4px">Bits</div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 27px"><span style="overflow-wrap: anywhere">8,000,000,000</span><span style="flex: none; color: #9fd8b4">kbit</span></div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 27px"><span style="overflow-wrap: anywhere">8,000,000</span><span style="flex: none; color: #9fd8b4">Mbit</span></div><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 27px"><span style="overflow-wrap: anywhere">8,000</span><span style="flex: none; color: #9fd8b4">Gbit</span></div></div>
+</div>
+</div>
+<div style="text-transform: uppercase">Rounded<span aria-hidden="true" style="display: inline-block; width: 12px; height: 20px; margin-left: 8px; vertical-align: -2px; background: var(--ph); animation: blink 1.1s infinite"></span></div></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: 2; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,0.26) 0 1px, transparent 1px 4px)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; z-index: 2; height: 40%; pointer-events: none; background: rgba(0,0,0,0.26); transform: translateY(-100%); animation: wipe 7s steps(26) 1s infinite"></div>
+</div>
+</section>
+
+<section style="background: #ffffff; border-radius: 14px; overflow: hidden">
+<div style="height: 22px; background: #0a0a0a"></div>
+<div style="padding: clamp(20px, 2.6vw, 32px); display: flex; flex-wrap: wrap; gap: 28px 48px">
+<div data-live="time" style="flex: 1 1 300px; min-width: 0"><h2 style="margin: 0 0 18px; font-size: 38px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 700">How long will it take?</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<div style="flex: 1 1 130px; min-width: 0"><label for="size" style="display: block; font-weight: 600; padding-bottom: 6px">File size (GB)</label><input id="size" type="text" inputmode="decimal" autocomplete="off" value="50" data-on-input="0" style="width: 100%; height: 52px; font: inherit; font-size: 22px; font-weight: 700; border: 2px solid #0a0a0a; border-radius: 9px; padding: 0 14px; box-sizing: border-box; background: #ffffff; color: #0a0a0a"></div>
+<div style="flex: 1 1 130px; min-width: 0"><label for="speed" style="display: block; font-weight: 600; padding-bottom: 6px">Speed (Mbit/s)</label><input id="speed" type="text" inputmode="decimal" autocomplete="off" value="100" data-on-input="1" style="width: 100%; height: 52px; font: inherit; font-size: 22px; font-weight: 700; border: 2px solid #0a0a0a; border-radius: 9px; padding: 0 14px; box-sizing: border-box; background: #ffffff; color: #0a0a0a"></div>
+</div>
+<div aria-live="polite" style="padding-top: 22px"><div style="font-size: clamp(36px, 4.4vw, 54px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 700">1 hr 7 min</div><div style="font-weight: 500; padding-top: 6px">12.5 MB/s at full speed. Real downloads are usually slower.</div></div></div>
+<div data-live="bars" style="flex: 2 1 420px; min-width: 0"><h3 style="margin: 6px 0 14px; font-size: 21px; font-weight: 700">The same file on other connections</h3>
+<div style="border-top: 1px solid #c9c9c6; padding: 10px 0; display: flex; align-items: center; gap: 16px"><span style="flex: 0 0 112px; font-weight: 600">10 Mbit/s</span><span style="flex: 1 1 60px; min-width: 0"><span aria-hidden="true" style="display: block; height: 22px; min-width: 4px; width: 100%; background: #0b46c9"></span></span><span style="flex: 0 0 124px; text-align: right; font-weight: 700">11 hr 7 min</span></div>
+<div style="border-top: 1px solid #c9c9c6; padding: 10px 0; display: flex; align-items: center; gap: 16px"><span style="flex: 0 0 112px; font-weight: 600">50 Mbit/s</span><span style="flex: 1 1 60px; min-width: 0"><span aria-hidden="true" style="display: block; height: 22px; min-width: 4px; width: 20%; background: #0b46c9"></span></span><span style="flex: 0 0 124px; text-align: right; font-weight: 700">2 hr 13 min</span></div>
+<div style="border-top: 1px solid #c9c9c6; padding: 10px 0; display: flex; align-items: center; gap: 16px"><span style="flex: 0 0 112px; font-weight: 600">100 Mbit/s</span><span style="flex: 1 1 60px; min-width: 0"><span aria-hidden="true" style="display: block; height: 22px; min-width: 4px; width: 10%; background: #0b46c9"></span></span><span style="flex: 0 0 124px; text-align: right; font-weight: 700">1 hr 7 min</span></div>
+<div style="border-top: 1px solid #c9c9c6; padding: 10px 0; display: flex; align-items: center; gap: 16px"><span style="flex: 0 0 112px; font-weight: 600">500 Mbit/s</span><span style="flex: 1 1 60px; min-width: 0"><span aria-hidden="true" style="display: block; height: 22px; min-width: 4px; width: 2%; background: #0b46c9"></span></span><span style="flex: 0 0 124px; text-align: right; font-weight: 700">13 min 20 sec</span></div>
+<div style="border-top: 1px solid #c9c9c6; padding: 10px 0; display: flex; align-items: center; gap: 16px"><span style="flex: 0 0 112px; font-weight: 600">1 Gbit/s</span><span style="flex: 1 1 60px; min-width: 0"><span aria-hidden="true" style="display: block; height: 22px; min-width: 4px; width: 1%; background: #0b46c9"></span></span><span style="flex: 0 0 124px; text-align: right; font-weight: 700">6 min 40 sec</span></div>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 20px">
+<div style="flex: 3 1 460px; min-width: 0; background: #ffffff; border-radius: 14px; overflow: hidden">
+<div style="height: 22px; background: #0a0a0a"></div>
+<div style="padding: clamp(20px, 2.6vw, 28px)">
+<h2 style="margin: 0 0 12px; font-size: 31px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 700">Two ways to count</h2>
+<div style="overflow-x: auto">
+<table class="units" style="width: 100%; min-width: 440px">
+<thead><tr><th scope="col" style="width: 17%; padding: 8px 10px 8px 0; border-bottom: 3px solid #0a0a0a">Decimal</th><th scope="col" style="width: 17%; padding: 8px 10px 8px 0; border-bottom: 3px solid #0a0a0a">Binary</th><th scope="col" style="width: 42%; padding: 8px 10px 8px 0; border-bottom: 3px solid #0a0a0a">Bytes in the binary unit</th><th scope="col" style="width: 24%; padding: 8px 0; border-bottom: 3px solid #0a0a0a">How much bigger</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="padding: 11px 10px 11px 0; border-bottom: 1px solid #c9c9c6">kB</th><td style="padding: 11px 10px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 700">KiB</td><td style="padding: 11px 10px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500">1,024</td><td style="padding: 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 700">2.4%</td></tr>
+<tr><th scope="row" style="padding: 11px 10px 11px 0; border-bottom: 1px solid #c9c9c6">MB</th><td style="padding: 11px 10px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 700">MiB</td><td style="padding: 11px 10px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500">1,048,576</td><td style="padding: 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 700">4.9%</td></tr>
+<tr><th scope="row" style="padding: 11px 10px 11px 0; border-bottom: 1px solid #c9c9c6">GB</th><td style="padding: 11px 10px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 700">GiB</td><td style="padding: 11px 10px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500">1,073,741,824</td><td style="padding: 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 700">7.4%</td></tr>
+<tr><th scope="row" style="padding: 11px 10px 11px 0; border-bottom: 1px solid #c9c9c6">TB</th><td style="padding: 11px 10px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 700">TiB</td><td style="padding: 11px 10px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500">1,099,511,627,776</td><td style="padding: 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 700">10.0%</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 14px 0 0; font-weight: 500">Decimal units go up in 1,000s and binary units in 1,024s, so the gap grows with every step.</p>
+</div>
+</div>
+<div style="flex: 2 1 340px; min-width: 0; background: #0b46c9; color: #ffffff; border-radius: 14px; padding: clamp(22px, 2.6vw, 30px)">
+<h2 style="margin: 0 0 16px; font-size: 31px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 700">Easy to mix up</h2>
+<p style="margin: 0; padding: 0 0 14px; font-size: 18px; font-weight: 500"><b>Small b is bits, big B is bytes.</b> There are 8 bits in a byte.</p>
+<p style="margin: 0; padding: 14px 0; border-top: 2px solid #ffffff; font-size: 18px; font-weight: 500"><b>Broadband is sold in bits.</b> Divide Mbit/s by 8 to get MB/s, so 100 Mbit/s is 12.5 MB/s at best.</p>
+<p style="margin: 0; padding: 14px 0 0; border-top: 2px solid #ffffff; font-size: 18px; font-weight: 500"><b>Your new 1 TB drive isn’t faulty.</b> Windows counts in 1,024s but still writes GB, so it shows about 931 GB.</p>
+</div>
+</section>
+</div>
+</div>
+
+<script type="text/template" id="view-examples">
+<sc-for list="{{ examples }}" as="e">
+<button type="button" onClick="{{ e.pick }}" style="font: inherit; font-weight: 700; min-height: 44px; padding: 0 16px; border: 0; border-radius: 9px; background: #0a0a0a; color: #ffffff; cursor: pointer">{{ e.text }}</button>
+</sc-for>
+</script>
+<script type="text/template" id="view-screen">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px">
+<div style="flex: 2 1 170px; min-width: 0"><label for="amt" style="display: block; text-transform: uppercase; padding-bottom: 6px">Amount</label><input id="amt" type="text" inputmode="decimal" autocomplete="off" value="{{ amt }}" onInput="{{ setAmt }}" style="width: 100%; font: inherit; font-size: 34px; color: #030a05; background: var(--ph); border: 0; border-radius: 0; height: 56px; padding: 0 14px; box-sizing: border-box"></div>
+<div style="flex: 1 1 130px; min-width: 0"><label for="from" style="display: block; text-transform: uppercase; padding-bottom: 6px">From</label><select id="from" value="{{ from }}" onChange="{{ setFrom }}" style="width: 100%; font: inherit; font-size: 32px; color: var(--ph); background: #030a05; border: 3px solid var(--ph); border-radius: 0; height: 56px; padding: 0 8px; box-sizing: border-box"><optgroup label="Bytes, decimal"><option value="B">B</option><option value="kB">kB</option><option value="MB">MB</option><option value="GB">GB</option><option value="TB">TB</option></optgroup><optgroup label="Bytes, binary"><option value="KiB">KiB</option><option value="MiB">MiB</option><option value="GiB">GiB</option><option value="TiB">TiB</option></optgroup><optgroup label="Bits"><option value="bit">bit</option><option value="kbit">kbit</option><option value="Mbit">Mbit</option><option value="Gbit">Gbit</option></optgroup></select></div>
+<button type="button" onClick="{{ swap }}" aria-label="Swap the two units" style="flex: none; width: 56px; height: 56px; background: transparent; color: var(--ph); border: 3px solid var(--ph); padding: 0; display: grid; place-items: center; cursor: pointer"><svg width="32" height="28" viewBox="0 0 32 28" aria-hidden="true" fill="currentColor"><path d="M2 6h20V0h4v4h4v8h-4v4h-4v-6H2zM30 22H10v6H6v-4H2v-8h4v-4h4v6h20z"></path></svg></button>
+<div style="flex: 1 1 130px; min-width: 0"><label for="to" style="display: block; text-transform: uppercase; padding-bottom: 6px">To</label><select id="to" value="{{ to }}" onChange="{{ setTo }}" style="width: 100%; font: inherit; font-size: 32px; color: var(--ph); background: #030a05; border: 3px solid var(--ph); border-radius: 0; height: 56px; padding: 0 8px; box-sizing: border-box"><optgroup label="Bytes, decimal"><option value="B">B</option><option value="kB">kB</option><option value="MB">MB</option><option value="GB">GB</option><option value="TB">TB</option></optgroup><optgroup label="Bytes, binary"><option value="KiB">KiB</option><option value="MiB">MiB</option><option value="GiB">GiB</option><option value="TiB">TiB</option></optgroup><optgroup label="Bits"><option value="bit">bit</option><option value="kbit">kbit</option><option value="Mbit">Mbit</option><option value="Gbit">Gbit</option></optgroup></select></div>
+</div>
+<div aria-live="polite" style="min-height: 276px">
+<sc-if value="{{ ok }}">
+<div style="font-family: 'IBM Plex Sans', Helvetica, Arial, sans-serif; color: #f4f7ea; font-size: {{ bigSize }}; line-height: 1.05; font-weight: 700; letter-spacing: -0.04em; overflow-wrap: anywhere; text-shadow: 1.5px 0 #ff3b2f88, -1.5px 0 #2f7bff88">{{ big }}</div>
+<div aria-hidden="true" style="height: 4px; background: #e8311f; margin: 14px 0 12px"></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px 28px">
+<sc-for list="{{ columns }}" as="c">
+<div><div style="text-transform: uppercase; color: #9fd8b4; font-size: 24px; padding-bottom: 4px">{{ c.title }}</div><sc-for list="{{ c.rows }}" as="r"><div style="display: flex; justify-content: space-between; gap: 12px; font-size: 27px"><span style="overflow-wrap: anywhere">{{ r.v }}</span><span style="flex: none; color: #9fd8b4">{{ r.u }}</span></div></sc-for></div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{ bad }}">
+<div style="text-transform: uppercase; color: #f4f7ea">{{ error }}</div>
+<div style="padding-top: 8px">Use a number of zero or more. Example: 1.5 or 1,000</div>
+</sc-if>
+</div>
+<div style="text-transform: uppercase">{{ status }}<span aria-hidden="true" style="display: inline-block; width: 12px; height: 20px; margin-left: 8px; vertical-align: -2px; background: var(--ph); animation: blink 1.1s infinite"></span></div>
+</script>
+<script type="text/template" id="view-time">
+<h2 style="margin: 0 0 18px; font-size: 38px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 700">How long will it take?</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<div style="flex: 1 1 130px; min-width: 0"><label for="size" style="display: block; font-weight: 600; padding-bottom: 6px">File size (GB)</label><input id="size" type="text" inputmode="decimal" autocomplete="off" value="{{ size }}" onInput="{{ setSize }}" style="width: 100%; height: 52px; font: inherit; font-size: 22px; font-weight: 700; border: 2px solid #0a0a0a; border-radius: 9px; padding: 0 14px; box-sizing: border-box; background: #ffffff; color: #0a0a0a"></div>
+<div style="flex: 1 1 130px; min-width: 0"><label for="speed" style="display: block; font-weight: 600; padding-bottom: 6px">Speed (Mbit/s)</label><input id="speed" type="text" inputmode="decimal" autocomplete="off" value="{{ speed }}" onInput="{{ setSpeed }}" style="width: 100%; height: 52px; font: inherit; font-size: 22px; font-weight: 700; border: 2px solid #0a0a0a; border-radius: 9px; padding: 0 14px; box-sizing: border-box; background: #ffffff; color: #0a0a0a"></div>
+</div>
+<div aria-live="polite" style="padding-top: 22px"><div style="font-size: clamp(36px, 4.4vw, 54px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 700">{{ time }}</div><div style="font-weight: 500; padding-top: 6px">{{ timeNote }}</div></div>
+</script>
+<script type="text/template" id="view-bars">
+<h3 style="margin: 6px 0 14px; font-size: 21px; font-weight: 700">The same file on other connections</h3>
+<sc-for list="{{ bars }}" as="b">
+<div style="border-top: 1px solid #c9c9c6; padding: 10px 0; display: flex; align-items: center; gap: 16px"><span style="flex: 0 0 112px; font-weight: 600">{{ b.label }}</span><span style="flex: 1 1 60px; min-width: 0"><span aria-hidden="true" style="display: block; height: 22px; min-width: 4px; width: {{ b.w }}; background: #0b46c9"></span></span><span style="flex: 0 0 124px; text-align: right; font-weight: 700">{{ b.time }}</span></div>
+</sc-for>
+</script>
+<script src="../../assets/site.js"></script>
+<script>
+const BITS = { bit: 1, kbit: 1e3, Mbit: 1e6, Gbit: 1e9, B: 8, kB: 8e3, MB: 8e6, GB: 8e9, TB: 8e12, KiB: 8 * 1024, MiB: 8 * 1048576, GiB: 8 * 1073741824, TiB: 8 * 1099511627776 };
+function read(text) {
+const t = text.trim();
+if (!t) return NaN;
+if (!/^(\d{1,3}(,\d{3})+|\d+)?(\.\d+)?$/.test(t) || !/\d/.test(t)) return NaN;
+return Number(t.replace(/,/g, ''));
+}
+const commas = (s) => { const [a, b] = s.split('.'); return a.replace(/\B(?=(\d{3})+$)/g, ',') + (b ? '.' + b : ''); };
+function show(n) {
+if (n === 0) return { text: '0', exact: true };
+if (n >= 1e18 || n < 1e-9) { const [m, e] = n.toExponential(2).split('e'); return { text: m + 'e' + Number(e), exact: false }; }
+const places = n >= 1000 ? 2 : n >= 1 ? 4 : Math.min(15, 3 - Math.floor(Math.log10(n)));
+let s = n.toFixed(places);
+if (s.includes('.')) s = s.replace(/0+$/, '').replace(/\.$/, '');
+return { text: commas(s), exact: Math.abs(Number(s) - n) <= n * 1e-13 };
+}
+function clock(sec) {
+if (sec < 1) return 'Under 1 sec';
+let s = Math.round(sec);
+if (s < 60) return s + ' sec';
+if (s < 3600) return Math.floor(s / 60) + ' min' + (s % 60 ? ' ' + (s % 60) + ' sec' : '');
+let m = Math.round(sec / 60);
+if (m < 1440) return Math.floor(m / 60) + ' hr' + (m % 60 ? ' ' + (m % 60) + ' min' : '');
+const h = Math.round(sec / 3600);
+return commas(String(Math.floor(h / 24))) + (h < 48 ? ' day' : ' days') + (h % 24 ? ' ' + (h % 24) + ' hr' : '');
+}
+class Component extends Live {
+constructor(props) { super(props); this.state = { amt: '1', from: 'TB', to: 'GiB', size: '50', speed: '100' }; }
+renderVals() {
+const s = this.state, n = read(s.amt), ok = Number.isFinite(n), bits = ok ? n * BITS[s.from] : 0;
+const res = show(bits / BITS[s.to]), big = res.text + ' ' + s.to;
+const col = (title, units) => ({ title, rows: units.map((u) => ({ u, v: show(bits / BITS[u]).text })) });
+const gb = read(s.size), mb = read(s.speed), good = gb >= 0 && mb > 0 && Number.isFinite(gb / mb);
+const secs = (v) => (gb * 8000) / v;
+return {
+amt: s.amt, from: s.from, to: s.to, size: s.size, speed: s.speed,
+setAmt: (e) => this.setState({ amt: e.target.value }),
+setFrom: (e) => this.setState({ from: e.target.value }),
+setTo: (e) => this.setState({ to: e.target.value }),
+setSize: (e) => this.setState({ size: e.target.value }),
+setSpeed: (e) => this.setState({ speed: e.target.value }),
+swap: () => this.setState({ from: s.to, to: s.from }),
+examples: [['1 TB drive', '1', 'TB', 'GiB'], ['16 GiB memory', '16', 'GiB', 'GB'], ['100 Mbit', '100', 'Mbit', 'MB'], ['4.7 GB DVD', '4.7', 'GB', 'MB']].map(([text, amt, from, to]) => ({ text, pick: () => this.setState({ amt, from, to }) })),
+ok, bad: !ok, error: s.amt.trim() ? 'Number not recognised' : 'Waiting for a number',
+status: !ok ? 'Check input' : res.exact ? 'Exact' : 'Rounded',
+big, bigSize: big.length > 22 ? '34px' : big.length > 14 ? 'clamp(34px, 4vw, 50px)' : 'clamp(40px, 5.6vw, 72px)',
+columns: [col('Decimal', ['kB', 'MB', 'GB', 'TB']), col('Binary', ['KiB', 'MiB', 'GiB', 'TiB']), col('Bits', ['kbit', 'Mbit', 'Gbit'])],
+time: good ? clock(secs(mb)) : 'Check the numbers',
+timeNote: good ? show(mb / 8).text + ' MB/s at full speed. Real downloads are usually slower.' : 'Use a file size and a speed above zero.',
+bars: [10, 50, 100, 500, 1000].map((v) => ({ label: v === 1000 ? '1 Gbit/s' : v + ' Mbit/s', w: good && gb > 0 ? 1000 / v + '%' : '0%', time: good ? clock(secs(v)) : '-' }))
+};
+}
+}
+start(Component);
+</script>
+</body>
+</html>

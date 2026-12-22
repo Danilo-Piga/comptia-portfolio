@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internet connection types | Danilo Piga</title>
+<meta name="description" content="Six ways to get online, and the trade-offs that decide which one you can have.">
+<meta property="og:title" content="Internet connection types | Danilo Piga">
+<meta property="og:description" content="Six ways to get online, and the trade-offs that decide which one you can have.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../../assets/fonts.css">
+<style>
+[hidden]{display:none!important}
+body{margin:0;background:#b5b5b3}
+a{color:inherit}a:hover{color:inherit;text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:3px solid #0b46c9;outline-offset:3px}
+.crt :focus-visible{outline-color:#ffffff}
+input::placeholder{color:#0d5a2c;opacity:1}
+.plain{border-collapse:separate;border-spacing:0;width:100%;text-align:left}
+.plain tbody tr:last-child td,.plain tbody tr:last-child th{border-bottom:0!important}
+@keyframes wipe{0%{transform:translateY(-100%)}45%,100%{transform:translateY(260%)}}
+@keyframes blink{0%,55%{opacity:1}56%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div style="--ph: #2dff7c; background: #b5b5b3; color: #0a0a0a; font-family: 'IBM Plex Sans', Helvetica, Arial, sans-serif; font-size: 17px; line-height: 1.45; padding: 24px clamp(16px, 2.5vw, 32px) 32px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+
+<header style="background: #0a0a0a; color: #ffffff; border-radius: 14px; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px">
+<a href="../../../../" style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; padding: 8px 0">Danilo Piga</a>
+<nav aria-label="Breadcrumb" style="display: flex; flex-wrap: wrap; gap: 0 14px; font-size: 16px; font-weight: 600">
+<a href="../../../../#certs" style="text-decoration: none; padding: 11px 0">Certifications</a><span aria-hidden="true" style="padding: 11px 0">&gt;</span>
+<a href="../../../../#certs" style="text-decoration: none; padding: 11px 0">CompTIA A+</a><span aria-hidden="true" style="padding: 11px 0">&gt;</span>
+<a href="../../../../#certs" style="text-decoration: none; padding: 11px 0">Networking</a>
+</nav>
+</header>
+
+<section style="display: flex; flex-wrap: wrap; gap: 20px">
+<div style="flex: 1 1 340px; min-width: 0; background: #0b46c9; color: #ffffff; border-radius: 14px; padding: clamp(22px, 2.6vw, 32px); display: flex; flex-direction: column; justify-content: space-between; gap: 40px">
+<span aria-hidden="true" style="width: 60px; height: 60px; border-radius: 13px; background: #ffffff; color: #0b46c9; display: grid; place-items: center; font-size: 34px; font-weight: 700">N</span>
+<div>
+<h1 style="margin: 0; font-size: clamp(42px, 5vw, 58px); line-height: 1; letter-spacing: -0.04em; font-weight: 700">Internet connection types</h1>
+<p style="margin: 16px 0 0; font-size: 19px; font-weight: 500; max-width: 420px">Six ways to get online, and the trade-offs that decide which one you can have.</p>
+</div>
+</div>
+<div class="crt" style="flex: 2 1 520px; min-width: 0; position: relative; overflow: hidden; border-radius: 14px; background: #030a05; color: var(--ph); padding: clamp(18px, 2.6vw, 32px); font-family: VT323, 'Courier New', monospace; font-size: 26px; line-height: 1.15; box-shadow: inset 0 0 90px #000000">
+<div data-live="screen" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 16px"><label for="look" style="border-bottom: 3px solid var(--ph); padding-bottom: 6px; text-transform: uppercase">Look up a connection:</label>
+<input id="look" type="text" autocomplete="off" spellcheck="false" value="" data-on-input="0" placeholder="rural, phone line, sky" style="font: inherit; font-size: 32px; color: #030a05; background: var(--ph); border: 0; border-radius: 0; height: 56px; padding: 0 14px; width: 100%; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" data-on-click="1" aria-pressed="true" style="font: inherit; font-size: 24px; min-height: 44px; padding: 0 11px; background: var(--ph); color: #030a05; border: 2px solid var(--ph); cursor: pointer">Fibre</button>
+<button type="button" data-on-click="2" aria-pressed="false" style="font: inherit; font-size: 24px; min-height: 44px; padding: 0 11px; background: transparent; color: var(--ph); border: 2px solid var(--ph); cursor: pointer">Cable</button>
+<button type="button" data-on-click="3" aria-pressed="false" style="font: inherit; font-size: 24px; min-height: 44px; padding: 0 11px; background: transparent; color: var(--ph); border: 2px solid var(--ph); cursor: pointer">DSL</button>
+<button type="button" data-on-click="4" aria-pressed="false" style="font: inherit; font-size: 24px; min-height: 44px; padding: 0 11px; background: transparent; color: var(--ph); border: 2px solid var(--ph); cursor: pointer">Cellular</button>
+<button type="button" data-on-click="5" aria-pressed="false" style="font: inherit; font-size: 24px; min-height: 44px; padding: 0 11px; background: transparent; color: var(--ph); border: 2px solid var(--ph); cursor: pointer">Satellite</button>
+<button type="button" data-on-click="6" aria-pressed="false" style="font: inherit; font-size: 24px; min-height: 44px; padding: 0 11px; background: transparent; color: var(--ph); border: 2px solid var(--ph); cursor: pointer">WISP</button>
+</div>
+<div aria-live="polite" style="min-height: 236px">
+<div style="font-family: 'IBM Plex Sans', Helvetica, Arial, sans-serif; color: #f4f7ea; font-size: clamp(34px, 4.2vw, 54px); line-height: 1.02; font-weight: 700; letter-spacing: -0.03em; text-shadow: 1.5px 0 #ff3b2f88, -1.5px 0 #2f7bff88">Fibre</div>
+<div aria-hidden="true" style="height: 4px; background: #e8311f; margin: 14px 0 12px"></div>
+<div style="padding-bottom: 12px">Light through glass. Very fast over long distances, but dearer to install and repair.</div>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; flex-wrap: wrap; gap: 0 16px"><dt style="flex: 0 0 150px; text-transform: uppercase; color: #9fd8b4">Connects with</dt><dd style="margin: 0; flex: 1 1 240px; min-width: 0; overflow-wrap: anywhere">An ONT</dd></div>
+<div style="display: flex; flex-wrap: wrap; gap: 0 16px"><dt style="flex: 0 0 150px; text-transform: uppercase; color: #9fd8b4">Watch for</dt><dd style="margin: 0; flex: 1 1 240px; min-width: 0; overflow-wrap: anywhere">Installation cost</dd></div>
+</dl>
+</div>
+<div style="text-transform: uppercase">Ready<span aria-hidden="true" style="display: inline-block; width: 12px; height: 20px; margin-left: 8px; vertical-align: -2px; background: var(--ph); animation: blink 1.1s infinite"></span></div></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: 2; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,0.26) 0 1px, transparent 1px 4px)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; z-index: 2; height: 40%; pointer-events: none; background: rgba(0,0,0,0.26); transform: translateY(-100%); animation: wipe 7s steps(26) 1s infinite"></div>
+</div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 20px">
+<article style="flex: 3 1 480px; min-width: 0; background: #ffffff; border-radius: 14px; overflow: hidden">
+<div style="height: 22px; background: #0a0a0a"></div>
+<div style="padding: clamp(20px, 2.6vw, 28px)">
+<h2 style="margin: 0 0 12px; font-size: 31px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 700">Why satellite can feel slow</h2>
+<div style="border-top: 1px solid #c9c9c6; padding: 11px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px"><span style="flex: 0 0 172px; font-weight: 600">High orbit satellite</span><span aria-hidden="true" style="flex: 1 1 120px; min-width: 0"><span style="display: block; height: 22px; min-width: 3px; width: 100.00%; background: #ff7a1a"></span></span><span style="flex: 0 0 118px; margin-left: auto; text-align: right; font-weight: 700">About 500 ms</span></div>
+<div style="border-top: 1px solid #c9c9c6; padding: 11px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px"><span style="flex: 0 0 172px; font-weight: 600">Starlink, low orbit</span><span aria-hidden="true" style="flex: 1 1 120px; min-width: 0"><span style="display: block; height: 22px; min-width: 3px; width: 12.00%; background: #ff7a1a"></span></span><span style="flex: 0 0 118px; margin-left: auto; text-align: right; font-weight: 700">25 to 60 ms</span></div>
+<p style="margin: 12px 0 0; font-weight: 500; font-size: 16px; color: #4a4a48">Time for a round trip. High orbit takes about 250 ms up and 250 ms down. Low orbit satellites are much closer.</p>
+</div>
+</article>
+<article style="flex: 2 1 340px; min-width: 0; background: #ffc91a; color: #0a0a0a; border-radius: 14px; overflow: hidden">
+<div style="padding: clamp(20px, 2.6vw, 28px)">
+<h2 style="margin: 0 0 12px; font-size: 31px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 700">What is changing in the UK</h2>
+<p style="margin: 0; padding: 12px 0; border-top: 2px solid #0a0a0a; font-weight: 500"><b>The old phone network closes on 31 January 2027.</b> Landline calls move to broadband, known as digital voice.</p>
+<p style="margin: 0; padding: 12px 0; border-top: 2px solid #0a0a0a; font-weight: 500"><b>Check what else uses the line.</b> Alarms, lifts, card machines and care pendants may need replacing.</p>
+</div>
+</article>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 20px">
+<article style="flex: 1 1 100%; min-width: 0; background: #ffffff; border-radius: 14px; overflow: hidden">
+<div style="height: 22px; background: #0a0a0a"></div>
+<div style="padding: clamp(20px, 2.6vw, 28px)">
+<h2 style="margin: 0 0 12px; font-size: 31px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 700">Choosing a connection</h2>
+<div style="overflow-x: auto">
+<table class="plain" style="width: 100%; min-width: 640px">
+<thead><tr><th scope="col" style="width: 16%; padding: 11px 14px 11px 0; border-bottom: 3px solid #0a0a0a; vertical-align: bottom">Type</th><th scope="col" style="width: 26%; padding: 11px 14px 11px 0; border-bottom: 3px solid #0a0a0a; vertical-align: bottom">Travels over</th><th scope="col" style="width: 29%; padding: 11px 14px 11px 0; border-bottom: 3px solid #0a0a0a; vertical-align: bottom">Strength</th><th scope="col" style="width: 29%; padding: 11px 0; border-bottom: 3px solid #0a0a0a; vertical-align: bottom">Weakness</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 700; vertical-align: top">Fibre</th><td style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">Glass</td><td style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">Speed and distance</td><td style="padding: 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">Cost to install</td></tr>
+<tr><th scope="row" style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 700; vertical-align: top">Cable</th><td style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">Coax</td><td style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">Fast and widely available in towns</td><td style="padding: 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">Shared with neighbours</td></tr>
+<tr><th scope="row" style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 700; vertical-align: top">DSL</th><td style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">Copper phone line</td><td style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">Uses existing wiring</td><td style="padding: 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">Slows with distance</td></tr>
+<tr><th scope="row" style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 700; vertical-align: top">Cellular</th><td style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">Radio, 4G or 5G</td><td style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">Quick to set up</td><td style="padding: 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">Depends on signal</td></tr>
+<tr><th scope="row" style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 700; vertical-align: top">Satellite</th><td style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">Radio, from space</td><td style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">Works almost anywhere</td><td style="padding: 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">Delay and bad weather</td></tr>
+<tr><th scope="row" style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 700; vertical-align: top">WISP</th><td style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">Radio, on the ground</td><td style="padding: 11px 14px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">Reaches rural homes</td><td style="padding: 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">Needs an outdoor antenna</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</article>
+</section>
+
+<section data-live="flashcards" style="background: #ffc91a; border-radius: 14px; overflow: hidden"><div style="padding: clamp(20px, 2.6vw, 32px)">
+<div style="display: flex; justify-content: space-between; gap: 16px; font-weight: 700; font-size: 19px"><h2 style="margin: 0; font-size: inherit">Flashcards</h2><span>1 of 5</span></div>
+<div aria-live="polite" style="min-height: 128px; padding-top: 18px"><div style="font-size: clamp(28px, 3.2vw, 42px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; max-width: 900px">Which standard does cable broadband use?</div><div style="font-size: 21px; font-weight: 600; padding-top: 12px; max-width: 900px"></div></div>
+</div>
+<div style="background: #0a0a0a; padding: 14px clamp(20px, 2.6vw, 32px); display: flex; flex-wrap: wrap; gap: 12px"><button type="button" data-on-click="0" style="font: inherit; font-weight: 700; min-height: 48px; padding: 0 22px; border: 0; border-radius: 9px; background: #ffc91a; color: #0a0a0a; cursor: pointer">Show answer</button><button type="button" data-on-click="1" style="font: inherit; font-weight: 700; min-height: 48px; padding: 0 22px; border: 2px solid #ffffff; border-radius: 9px; background: transparent; color: #ffffff; cursor: pointer">Next card</button></div></section>
+<p style="margin: 0; font-size: 15px; font-weight: 500">UK phone network date checked with Openreach in December 2026. Speeds are typical figures and vary by provider.</p>
+<nav aria-label="Next topics" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px">
+<a href="../../../../certs/a-plus/networking/vlans-and-vpns/" style="text-decoration: none; background: #0a0a0a; color: #ffffff; border-radius: 14px; padding: 22px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 27px; line-height: 1.15; font-weight: 700; letter-spacing: -0.03em"><svg style="flex: 0 0 auto" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5"><path d="M28 15H4M14 4L4 15l10 11"></path></svg><span>VLANs and VPNs</span></a>
+<a href="../../../../certs/a-plus/hardware/memory/" style="text-decoration: none; background: #0a0a0a; color: #ffffff; border-radius: 14px; padding: 22px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 27px; line-height: 1.15; font-weight: 700; letter-spacing: -0.03em"><span>Memory</span><svg style="flex: 0 0 auto" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5"><path d="M2 15h24M16 4l10 11-10 11"></path></svg></a>
+</nav>
+</div>
+</div>
+
+<script type="text/template" id="view-screen">
+<label for="look" style="border-bottom: 3px solid var(--ph); padding-bottom: 6px; text-transform: uppercase">Look up a connection:</label>
+<input id="look" type="text" autocomplete="off" spellcheck="false" value="{{ q }}" onInput="{{ setQ }}" placeholder="rural, phone line, sky" style="font: inherit; font-size: 32px; color: #030a05; background: var(--ph); border: 0; border-radius: 0; height: 56px; padding: 0 14px; width: 100%; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ chips }}" as="c">
+<button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="font: inherit; font-size: 24px; min-height: 44px; padding: 0 11px; background: {{ c.bg }}; color: {{ c.fg }}; border: 2px solid var(--ph); cursor: pointer">{{ c.name }}</button>
+</sc-for>
+</div>
+<div aria-live="polite" style="min-height: 236px">
+<sc-if value="{{ found }}">
+<div style="font-family: 'IBM Plex Sans', Helvetica, Arial, sans-serif; color: #f4f7ea; font-size: clamp(34px, 4.2vw, 54px); line-height: 1.02; font-weight: 700; letter-spacing: -0.03em; text-shadow: 1.5px 0 #ff3b2f88, -1.5px 0 #2f7bff88">{{ big }}</div>
+<div aria-hidden="true" style="height: 4px; background: #e8311f; margin: 14px 0 12px"></div>
+<div style="padding-bottom: 12px">{{ text }}</div>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{ facts }}" as="f">
+<div style="display: flex; flex-wrap: wrap; gap: 0 16px"><dt style="flex: 0 0 150px; text-transform: uppercase; color: #9fd8b4">{{ f.k }}</dt><dd style="margin: 0; flex: 1 1 240px; min-width: 0; overflow-wrap: anywhere">{{ f.v }}</dd></div>
+</sc-for>
+</dl>
+</sc-if>
+<sc-if value="{{ missing }}">
+<div style="text-transform: uppercase; color: #f4f7ea">Nothing found on this page.</div>
+<div>Pick one of the buttons above instead.</div>
+</sc-if>
+</div>
+<div style="text-transform: uppercase">{{ status }}<span aria-hidden="true" style="display: inline-block; width: 12px; height: 20px; margin-left: 8px; vertical-align: -2px; background: var(--ph); animation: blink 1.1s infinite"></span></div>
+</script>
+<script type="text/template" id="view-flashcards">
+<div style="padding: clamp(20px, 2.6vw, 32px)">
+<div style="display: flex; justify-content: space-between; gap: 16px; font-weight: 700; font-size: 19px"><h2 style="margin: 0; font-size: inherit">Flashcards</h2><span>{{ cardNo }}</span></div>
+<div aria-live="polite" style="min-height: 128px; padding-top: 18px"><div style="font-size: clamp(28px, 3.2vw, 42px); line-height: 1.08; letter-spacing: -0.03em; font-weight: 700; max-width: 900px">{{ cardQ }}</div><div style="font-size: 21px; font-weight: 600; padding-top: 12px; max-width: 900px">{{ cardA }}</div></div>
+</div>
+<div style="background: #0a0a0a; padding: 14px clamp(20px, 2.6vw, 32px); display: flex; flex-wrap: wrap; gap: 12px"><button type="button" onClick="{{ flip }}" style="font: inherit; font-weight: 700; min-height: 48px; padding: 0 22px; border: 0; border-radius: 9px; background: #ffc91a; color: #0a0a0a; cursor: pointer">{{ flipLabel }}</button><button type="button" onClick="{{ next }}" style="font: inherit; font-weight: 700; min-height: 48px; padding: 0 22px; border: 2px solid #ffffff; border-radius: 9px; background: transparent; color: #ffffff; cursor: pointer">Next card</button></div>
+</script>
+<script>
+/* The lookup entries (e) and flashcards (q) for this page. Edit the words here. */
+const DATA = {
+  e: [
+    {"name":"Fibre","big":"Fibre","text":"Light through glass. Very fast over long distances, but dearer to install and repair.","facts":[["Connects with","An ONT"],["Watch for","Installation cost"]]},
+    {"name":"Cable","big":"Cable broadband","text":"Uses the cable TV network. Data, voice and video share the same coax.","facts":[["Standard","DOCSIS"],["Typical","50 to 1,000+ Mbit/s"]]},
+    {"name":"DSL","big":"DSL","text":"Broadband over a phone line. The further from the exchange or cabinet, the slower it gets.","facts":[["Typical","Up to 200 down, 20 up Mbit/s"],["Watch for","Distance"]]},
+    {"name":"Cellular","big":"Cellular","text":"4G or 5G from a phone network. Share it with other devices by tethering.","facts":[["Good for","Travel and backup"],["Watch for","Signal and data limits"]]},
+    {"name":"Satellite","big":"Satellite","text":"Reaches almost anywhere with a clear view of the sky.","facts":[["Good for","Remote places"],["Watch for","Delay, cost and heavy rain"]]},
+    {"name":"WISP","big":"Wireless provider","text":"A wireless internet service provider beams broadband to an antenna on your roof.","facts":[["Good for","Rural areas"],["Typical","About 10 to 1,000 Mbit/s"]]}
+  ],
+  q: [
+    ["Which standard does cable broadband use?","DOCSIS."],
+    ["Which connection slows down with distance from the exchange?","DSL."],
+    ["Why does high orbit satellite have a long delay?","The signal travels a very long way up and back down."],
+    ["What does WISP stand for?","Wireless internet service provider."],
+    ["What does the A in ADSL mean?","Asymmetric. Downloads are faster than uploads."]
+  ],
+  s: false
+};
+</script>
+<script src="../../../../assets/site.js"></script>
+<script src="../../../../assets/topic.js"></script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPv4 and IPv6 | Danilo Piga</title>
+<meta name="description" content="Every device on a network needs an address. IPv4 is the one we grew up with. IPv6 is the one with room for everybody.">
+<meta property="og:title" content="IPv4 and IPv6 | Danilo Piga">
+<meta property="og:description" content="Every device on a network needs an address. IPv4 is the one we grew up with. IPv6 is the one with room for everybody.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../../assets/fonts.css">
+<style>
+[hidden]{display:none!important}
+body{margin:0;background:#b5b5b3}
+a{color:inherit}a:hover{color:inherit;text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:3px solid #0b46c9;outline-offset:3px}
+input:focus-visible{outline:3px solid #ffffff;outline-offset:3px}
+.plain{border-collapse:separate;border-spacing:0;width:100%;text-align:left}
+.plain tbody tr:last-child td,.plain tbody tr:last-child th{border-bottom:0!important}
+@keyframes wipe{0%{transform:translateY(-100%)}45%,100%{transform:translateY(260%)}}
+@keyframes blink{0%,55%{opacity:1}56%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div style="--ph: #2dff7c; background: #b5b5b3; color: #0a0a0a; font-family: 'IBM Plex Sans', Helvetica, Arial, sans-serif; font-size: 17px; line-height: 1.45; padding: 24px clamp(16px, 2.5vw, 32px) 32px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px">
+
+<header style="background: #0a0a0a; color: #ffffff; border-radius: 14px; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px">
+<a href="../../../../" style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; padding: 8px 0">Danilo Piga</a>
+<nav aria-label="Breadcrumb" style="display: flex; flex-wrap: wrap; gap: 0 14px; font-size: 16px; font-weight: 600">
+<a href="../../../../#certs" style="text-decoration: none; padding: 11px 0">Certifications</a><span aria-hidden="true" style="padding: 11px 0">&gt;</span>
+<a href="../../../../#certs" style="text-decoration: none; padding: 11px 0">CompTIA A+</a><span aria-hidden="true" style="padding: 11px 0">&gt;</span>
+<a href="../../../../#certs" style="text-decoration: none; padding: 11px 0">Networking</a>
+</nav>
+</header>
+
+<section style="display: flex; flex-wrap: wrap; gap: 20px">
+<div style="flex: 1 1 340px; min-width: 0; background: #0b46c9; color: #ffffff; border-radius: 14px; padding: clamp(22px, 2.6vw, 32px); display: flex; flex-direction: column; justify-content: space-between; gap: 40px">
+<span aria-hidden="true" style="width: 60px; height: 60px; border-radius: 13px; background: #ffffff; color: #0b46c9; display: grid; place-items: center; font-size: 34px; font-weight: 700">N</span>
+<div>
+<h1 style="margin: 0; font-size: clamp(44px, 5.4vw, 72px); line-height: 0.98; letter-spacing: -0.04em; font-weight: 700">IPv4 and IPv6</h1>
+<p style="margin: 16px 0 0; font-size: 19px; font-weight: 500; max-width: 400px">Every device on a network needs an address. IPv4 is the one we grew up with. IPv6 is the one with room for everybody.</p>
+</div>
+</div>
+<div style="flex: 2 1 520px; min-width: 0; position: relative; overflow: hidden; border-radius: 14px; background: #030a05; color: var(--ph); padding: clamp(18px, 2.6vw, 32px); font-family: VT323, 'Courier New', monospace; font-size: 26px; line-height: 1.15; box-shadow: inset 0 0 90px #000000">
+<div data-live="screen" style="position: relative; z-index: 1; display: flex; flex-direction: column; gap: 16px"><label for="ip-any" style="border-bottom: 3px solid var(--ph); padding-bottom: 6px; text-transform: uppercase">Identify an address:</label>
+<input id="ip-any" type="text" autocomplete="off" spellcheck="false" value="192.168.1.165" data-on-input="0" style="font: inherit; font-size: 32px; color: #030a05; background: var(--ph); border: 0; border-radius: 0; height: 56px; padding: 0 14px; width: 100%; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" data-on-click="1" style="font: inherit; font-size: 24px; min-height: 44px; padding: 0 12px; background: transparent; color: var(--ph); border: 2px solid var(--ph); cursor: pointer">8.8.8.8</button>
+<button type="button" data-on-click="2" style="font: inherit; font-size: 24px; min-height: 44px; padding: 0 12px; background: transparent; color: var(--ph); border: 2px solid var(--ph); cursor: pointer">169.254.10.7</button>
+<button type="button" data-on-click="3" style="font: inherit; font-size: 24px; min-height: 44px; padding: 0 12px; background: transparent; color: var(--ph); border: 2px solid var(--ph); cursor: pointer">fe80::1</button>
+<button type="button" data-on-click="4" style="font: inherit; font-size: 24px; min-height: 44px; padding: 0 12px; background: transparent; color: var(--ph); border: 2px solid var(--ph); cursor: pointer">2606:4700:4700::1111</button>
+<button type="button" data-on-click="5" style="font: inherit; font-size: 24px; min-height: 44px; padding: 0 12px; background: transparent; color: var(--ph); border: 2px solid var(--ph); cursor: pointer">::1</button>
+</div>
+<div aria-live="polite" style="min-height: 270px">
+<div style="font-family: 'IBM Plex Sans', Helvetica, Arial, sans-serif; color: #f4f7ea; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.02; font-weight: 700; letter-spacing: -0.03em; text-shadow: 1.5px 0 #ff3b2f88, -1.5px 0 #2f7bff88">Private IPv4</div>
+<div aria-hidden="true" style="height: 4px; background: #e8311f; margin: 14px 0 12px"></div>
+<div style="padding-bottom: 12px">For use inside a home or office network.</div>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; flex-wrap: wrap; gap: 0 16px"><dt style="flex: 0 0 190px; text-transform: uppercase; color: #9fd8b4">On the internet</dt><dd style="margin: 0; flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere">Only through NAT</dd></div>
+<div style="display: flex; flex-wrap: wrap; gap: 0 16px"><dt style="flex: 0 0 190px; text-transform: uppercase; color: #9fd8b4">Length</dt><dd style="margin: 0; flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere">32 bits</dd></div>
+<div style="display: flex; flex-wrap: wrap; gap: 0 16px"><dt style="flex: 0 0 190px; text-transform: uppercase; color: #9fd8b4">In binary</dt><dd style="margin: 0; flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere">11000000 10101000 00000001 10100101</dd></div>
+</dl>
+</div>
+<div style="text-transform: uppercase">Ready<span aria-hidden="true" style="display: inline-block; width: 12px; height: 20px; margin-left: 8px; vertical-align: -2px; background: var(--ph); animation: blink 1.1s infinite"></span></div></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: 2; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,0.26) 0 1px, transparent 1px 4px)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; z-index: 2; height: 40%; pointer-events: none; background: rgba(0,0,0,0.26); transform: translateY(-100%); animation: wipe 7s steps(26) 1s infinite"></div>
+</div>
+</section>
+
+<section style="background: #ffffff; border-radius: 14px; overflow: hidden">
+<div style="height: 22px; background: #0a0a0a"></div>
+<div style="padding: clamp(20px, 2.6vw, 32px)">
+<h2 style="margin: 0 0 14px; font-size: 38px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 700">Side by side</h2>
+<div style="overflow-x: auto">
+<table class="plain" style="width: 100%; min-width: 640px">
+<thead><tr><th scope="col" style="width: 22%; padding: 10px 16px 10px 0; border-bottom: 3px solid #0a0a0a"><br></th><th scope="col" style="width: 36%; padding: 10px 16px 10px 0; border-bottom: 3px solid #0a0a0a; font-size: 24px; letter-spacing: -0.02em">IPv4</th><th scope="col" style="width: 42%; padding: 10px 0; border-bottom: 3px solid #0a0a0a; font-size: 24px; letter-spacing: -0.02em">IPv6</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="padding: 12px 16px 12px 0; border-bottom: 1px solid #c9c9c6; vertical-align: top">Length</th><td style="padding: 12px 16px 12px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">32 bits</td><td style="padding: 12px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">128 bits</td></tr>
+<tr><th scope="row" style="padding: 12px 16px 12px 0; border-bottom: 1px solid #c9c9c6; vertical-align: top">Written as</th><td style="padding: 12px 16px 12px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">Four numbers from 0 to 255, split by dots</td><td style="padding: 12px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">Eight groups of up to four hex digits, split by colons</td></tr>
+<tr><th scope="row" style="padding: 12px 16px 12px 0; border-bottom: 1px solid #c9c9c6; vertical-align: top">Example</th><td style="padding: 12px 16px 12px 0; border-bottom: 1px solid #c9c9c6; font-weight: 700; vertical-align: top">192.168.1.165</td><td style="padding: 12px 0; border-bottom: 1px solid #c9c9c6; font-weight: 700; vertical-align: top">2001:db8::1</td></tr>
+<tr><th scope="row" style="padding: 12px 16px 12px 0; border-bottom: 1px solid #c9c9c6; vertical-align: top">Total addresses</th><td style="padding: 12px 16px 12px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">About 4.29 billion</td><td style="padding: 12px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">About 340 trillion trillion trillion</td></tr>
+<tr><th scope="row" style="padding: 12px 16px 12px 0; border-bottom: 1px solid #c9c9c6; vertical-align: top">Network and host</th><td style="padding: 12px 16px 12px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">The subnet mask decides where to split</td><td style="padding: 12px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">Usually the first 64 bits are the network and the last 64 are the host</td></tr>
+<tr><th scope="row" style="padding: 12px 16px 12px 0; border-bottom: 1px solid #c9c9c6; vertical-align: top">This device</th><td style="padding: 12px 16px 12px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">127.0.0.1</td><td style="padding: 12px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">::1</td></tr>
+<tr><th scope="row" style="padding: 12px 16px 12px 0; border-bottom: 1px solid #c9c9c6; vertical-align: top">Local link only</th><td style="padding: 12px 16px 12px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">169.254.0.0/16, used when DHCP fails</td><td style="padding: 12px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500; vertical-align: top">fe80::/10, on every IPv6 interface</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section style="display: flex; flex-wrap: wrap; gap: 20px">
+<div style="flex: 1 1 340px; min-width: 0; background: #ffc91a; border-radius: 14px; padding: clamp(22px, 2.6vw, 30px); display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-size: 31px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 700">Why IPv4 ran short</h2>
+<div>
+<div style="font-weight: 600; padding-bottom: 6px">IPv4 addresses: 4.29 billion</div>
+<div aria-hidden="true" style="width: 20.4%; height: 26px; background: #0a0a0a"></div>
+<div style="font-weight: 600; padding: 14px 0 6px">Connected IoT devices in 2025: 21 billion</div>
+<div aria-hidden="true" style="width: 100%; height: 26px; background: #0b46c9"></div>
+</div>
+<p style="margin: 0; font-weight: 500"><b>NAT buys time.</b> A router lets a whole home or office share one public address. IPv6 fixes the shortage, and roughly half of Google’s users reached it over IPv6 in 2026.</p>
+<p style="margin: auto 0 0; font-size: 15px; font-weight: 500">Sources: IoT Analytics, Google IPv6 statistics</p>
+</div>
+<div style="flex: 2 1 520px; min-width: 0; background: #ffffff; border-radius: 14px; overflow: hidden">
+<div style="height: 22px; background: #0a0a0a"></div>
+<div style="padding: clamp(20px, 2.6vw, 28px)">
+<h2 style="margin: 0 0 6px; font-size: 31px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 700">Private ranges</h2>
+<p style="margin: 0 0 12px; font-weight: 500">Free for anyone to use inside a network. They never route on the internet, so NAT handles anything going out.</p>
+<div style="overflow-x: auto">
+<table class="plain" style="width: 100%">
+<thead><tr><th scope="col" style="width: 34%; padding: 8px 12px 8px 0; border-bottom: 3px solid #0a0a0a">Block</th><th scope="col" style="width: 38%; padding: 8px 12px 8px 0; border-bottom: 3px solid #0a0a0a">Ends at</th><th scope="col" style="width: 28%; padding: 8px 0; border-bottom: 3px solid #0a0a0a">Addresses</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="padding: 11px 12px 11px 0; border-bottom: 1px solid #c9c9c6">10.0.0.0/8</th><td style="padding: 11px 12px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500">10.255.255.255</td><td style="padding: 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 700">16,777,216</td></tr>
+<tr><th scope="row" style="padding: 11px 12px 11px 0; border-bottom: 1px solid #c9c9c6">172.16.0.0/12</th><td style="padding: 11px 12px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500">172.31.255.255</td><td style="padding: 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 700">1,048,576</td></tr>
+<tr><th scope="row" style="padding: 11px 12px 11px 0; border-bottom: 1px solid #c9c9c6">192.168.0.0/16</th><td style="padding: 11px 12px 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 500">192.168.255.255</td><td style="padding: 11px 0; border-bottom: 1px solid #c9c9c6; font-weight: 700">65,536</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 12px 0 0; font-size: 15px; font-weight: 500; color: #4a4a48">Defined in RFC 1918</p>
+</div>
+</div>
+</section>
+
+<section style="background: #ffffff; border-radius: 14px; overflow: hidden">
+<div style="height: 22px; background: #0a0a0a"></div>
+<div style="padding: clamp(20px, 2.6vw, 32px)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding-bottom: 20px">
+<h2 style="margin: 0; font-size: 38px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 700">What an IPv4 device needs</h2>
+<a href="../../../../toolkit/subnet-calculator/" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 9px; background: #0b46c9; color: #ffffff; font-weight: 700; text-decoration: none">Open the subnet calculator</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px 32px">
+<div style="border-top: 3px solid #0a0a0a; padding-top: 14px"><div style="font-weight: 600">IP address</div><div style="font-size: 27px; font-weight: 700; letter-spacing: -0.02em">192.168.1.165</div><p style="margin: 8px 0 0; font-weight: 500">Must be unique on the network.</p></div>
+<div style="border-top: 3px solid #0a0a0a; padding-top: 14px"><div style="font-weight: 600">Subnet mask</div><div style="font-size: 27px; font-weight: 700; letter-spacing: -0.02em">255.255.255.0</div><p style="margin: 8px 0 0; font-weight: 500">Tells the device which addresses are local and which are somewhere else.</p></div>
+<div style="border-top: 3px solid #0a0a0a; padding-top: 14px"><div style="font-weight: 600">Default gateway</div><div style="font-size: 27px; font-weight: 700; letter-spacing: -0.02em">192.168.1.1</div><p style="margin: 8px 0 0; font-weight: 500">The router that leads out of the subnet. It must be on the same subnet as the device.</p></div>
+</div>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px">
+<div style="background: #0a0a0a; color: #ffffff; border-radius: 14px; padding: clamp(22px, 2.6vw, 30px)">
+<h2 style="margin: 0 0 18px; font-size: 31px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 700">Shorten an IPv6 address</h2>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-weight: 500">
+<li>Start with the full address<div style="font-family: VT323, 'Courier New', monospace; font-size: 25px; line-height: 1.1; color: #2dff7c; overflow-wrap: anywhere">2001:0db8:0000:0000:0000:0000:0000:0001</div></li>
+<li>Drop the leading zeros in each group<div style="font-family: VT323, 'Courier New', monospace; font-size: 25px; line-height: 1.1; color: #2dff7c; overflow-wrap: anywhere">2001:db8:0:0:0:0:0:1</div></li>
+<li>Swap the longest run of zero groups for two colons<div style="font-family: VT323, 'Courier New', monospace; font-size: 25px; line-height: 1.1; color: #2dff7c; overflow-wrap: anywhere">2001:db8::1</div></li>
+</ol>
+<p style="margin: 18px 0 0; padding-top: 14px; border-top: 2px solid #ffffff; font-weight: 500">Two colons can only appear once, or nobody could tell how many groups went missing.</p>
+</div>
+<div style="background: #ffffff; border-radius: 14px; overflow: hidden">
+<div style="height: 22px; background: #0a0a0a"></div>
+<div style="padding: 20px 28px 26px">
+<h2 style="margin: 0 0 12px; font-size: 31px; line-height: 1.05; letter-spacing: -0.03em; font-weight: 700">How devices get an address</h2>
+<p style="margin: 0; padding: 12px 0; border-top: 1px solid #c9c9c6; font-weight: 500"><b>DHCP</b> hands one out automatically. This is what most devices use.</p>
+<p style="margin: 0; padding: 12px 0; border-top: 1px solid #c9c9c6; font-weight: 500"><b>A DHCP reservation</b> always gives the same device the same address. Better than typing it in by hand.</p>
+<p style="margin: 0; padding: 12px 0; border-top: 1px solid #c9c9c6; font-weight: 500"><b>Static</b> means typed in on the device itself. If it changes, you have to visit every one.</p>
+<p style="margin: 0; padding: 12px 0; border-top: 1px solid #c9c9c6; font-weight: 500"><b>APIPA</b> is the fallback. The device picks a random address from 169.254.1.0 to 169.254.254.255 and uses ARP to check it’s free.</p>
+</div>
+</div>
+</section>
+<p style="margin: 0; font-size: 15px; font-weight: 500">Checked in December 2026 against RFC 1918, RFC 3927, RFC 4291 and RFC 5952.</p>
+
+<nav aria-label="Next topics" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px">
+<a href="../../../../certs/a-plus/networking/network-devices/" style="text-decoration: none; background: #0a0a0a; color: #ffffff; border-radius: 14px; padding: 22px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 27px; line-height: 1.15; font-weight: 700; letter-spacing: -0.03em"><svg style="flex: 0 0 auto" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5"><path d="M28 15H4M14 4L4 15l10 11"></path></svg><span>Network devices</span></a>
+<a href="../../../../certs/a-plus/networking/dhcp/" style="text-decoration: none; background: #0a0a0a; color: #ffffff; border-radius: 14px; padding: 22px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 27px; line-height: 1.15; font-weight: 700; letter-spacing: -0.03em"><span>DHCP</span><svg style="flex: 0 0 auto" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5"><path d="M2 15h24M16 4l10 11-10 11"></path></svg></a>
+</nav>
+</div>
+</div>
+
+<script type="text/template" id="view-screen">
+<label for="ip-any" style="border-bottom: 3px solid var(--ph); padding-bottom: 6px; text-transform: uppercase">Identify an address:</label>
+<input id="ip-any" type="text" autocomplete="off" spellcheck="false" value="{{ q }}" onInput="{{ setQ }}" style="font: inherit; font-size: 32px; color: #030a05; background: var(--ph); border: 0; border-radius: 0; height: 56px; padding: 0 14px; width: 100%; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ examples }}" as="e">
+<button type="button" onClick="{{ e.pick }}" style="font: inherit; font-size: 24px; min-height: 44px; padding: 0 12px; background: transparent; color: var(--ph); border: 2px solid var(--ph); cursor: pointer">{{ e.text }}</button>
+</sc-for>
+</div>
+<div aria-live="polite" style="min-height: 270px">
+<sc-if value="{{ ok }}">
+<div style="font-family: 'IBM Plex Sans', Helvetica, Arial, sans-serif; color: #f4f7ea; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.02; font-weight: 700; letter-spacing: -0.03em; text-shadow: 1.5px 0 #ff3b2f88, -1.5px 0 #2f7bff88">{{ title }}</div>
+<div aria-hidden="true" style="height: 4px; background: #e8311f; margin: 14px 0 12px"></div>
+<div style="padding-bottom: 12px">{{ about }}</div>
+<dl style="margin: 0; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ facts }}" as="f">
+<div style="display: flex; flex-wrap: wrap; gap: 0 16px"><dt style="flex: 0 0 190px; text-transform: uppercase; color: #9fd8b4">{{ f.k }}</dt><dd style="margin: 0; flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere">{{ f.v }}</dd></div>
+</sc-for>
+</dl>
+</sc-if>
+<sc-if value="{{ bad }}">
+<div style="text-transform: uppercase; color: #f4f7ea">{{ error }}</div>
+<div style="padding-top: 8px">Try 192.168.1.165 or 2001:db8::1</div>
+</sc-if>
+</div>
+<div style="text-transform: uppercase">Ready<span aria-hidden="true" style="display: inline-block; width: 12px; height: 20px; margin-left: 8px; vertical-align: -2px; background: var(--ph); animation: blink 1.1s infinite"></span></div>
+</script>
+<script src="../../../../assets/site.js"></script>
+<script>
+function v4(t) {
+const m = t.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+if (!m) return null;
+const o = m.slice(1).map(Number);
+return o.every((x) => x < 256) ? o : null;
+}
+function v6(t) {
+let s = t.replace(/%.*$/, '').toLowerCase();
+const dots = s.match(/^(.*:)(\d+\.\d+\.\d+\.\d+)$/);
+if (dots) {
+const o = v4(dots[2]);
+if (!o) return null;
+s = dots[1] + ((o[0] << 8) | o[1]).toString(16) + ':' + ((o[2] << 8) | o[3]).toString(16);
+}
+const halves = s.split('::');
+if (halves.length > 2) return null;
+const part = (x) => (x === '' ? [] : x.split(':'));
+const a = part(halves[0]), b = halves.length === 2 ? part(halves[1]) : [];
+const all = a.concat(b);
+if (!all.every((g) => /^[0-9a-f]{1,4}$/.test(g))) return null;
+if (halves.length === 1 ? all.length !== 8 : all.length > 7) return null;
+return a.concat(Array(8 - all.length).fill('0'), b).map((g) => parseInt(g, 16));
+}
+function short(g) {
+let best = -1, len = 1;
+for (let i = 0; i < 8; i++) { let n = 0; while (i + n < 8 && g[i + n] === 0) n++; if (n > len) { best = i; len = n; } }
+const h = g.map((x) => x.toString(16));
+return best < 0 ? h.join(':') : h.slice(0, best).join(':') + '::' + h.slice(best + len).join(':');
+}
+function kind4(o) {
+const [a, b, c, d] = o;
+if (a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168)) return ['Private IPv4', 'For use inside a home or office network.', 'Only through NAT'];
+if (a === 127) return ['IPv4 loopback', 'Always points back to the device you are on.', 'No'];
+if (a === 169 && b === 254) return ['APIPA address', 'Self-assigned, usually because no DHCP server answered.', 'No'];
+if (a === 100 && b >= 64 && b <= 127) return ['Shared IPv4', 'Used by internet providers for carrier-grade NAT.', 'Only through NAT'];
+if (o.join('.') === '255.255.255.255') return ['IPv4 broadcast', 'Reaches every device on the local network.', 'No'];
+if (a >= 224 && a <= 239) return ['IPv4 multicast', 'One sender, many receivers that asked to listen.', 'Depends on the network'];
+if (a >= 240 || a === 0) return ['Reserved IPv4', 'Set aside and not given to normal devices.', 'No'];
+if ((a === 192 && b === 0 && c === 2) || (a === 198 && b === 51 && c === 100) || (a === 203 && b === 0 && c === 113)) return ['Example IPv4', 'Kept for documentation and teaching.', 'No'];
+if ((a === 198 && (b === 18 || b === 19)) || (a === 192 && b === 0 && c === 0)) return ['Special-use IPv4', 'Kept for testing and protocol use.', 'No'];
+return ['Public IPv4', 'Unique across the whole internet.', 'Yes'];
+}
+function kind6(g) {
+const zero = (n) => g.slice(0, n).every((x) => x === 0);
+if (zero(8)) return ['Unspecified IPv6', 'All zeros. Means the device has no address yet.', 'No'];
+if (zero(7) && g[7] === 1) return ['IPv6 loopback', 'Always points back to the device you are on.', 'No'];
+if (zero(5) && g[5] === 0xffff) return ['IPv4-mapped IPv6', 'An IPv4 address written in IPv6 form for software to use.', 'No'];
+if (g[0] >= 0xff00) return ['IPv6 multicast', 'One sender, many receivers. IPv6 has no broadcast.', 'Depends on the network'];
+if ((g[0] & 0xffc0) === 0xfe80) return ['Link-local IPv6', 'Created automatically. Works on the local link only.', 'No'];
+if ((g[0] & 0xfe00) === 0xfc00) return ['Unique local IPv6', 'The IPv6 answer to private addresses.', 'No'];
+if ((g[0] === 0x2001 && g[1] === 0xdb8) || (g[0] === 0x3fff && g[1] < 0x1000)) return ['Example IPv6', 'Kept for documentation and teaching.', 'No'];
+if ((g[0] & 0xe000) === 0x2000) return ['Global IPv6', 'Unique across the whole internet.', 'Yes'];
+return ['Reserved IPv6', 'Not given to normal devices.', 'No'];
+}
+class Component extends Live {
+constructor(props) { super(props); this.state = { q: '192.168.1.165' }; }
+renderVals() {
+const t = this.state.q.trim(), a = v4(t), b = a ? null : t.includes(':') ? v6(t) : null, ok = !!(a || b);
+const base = {
+q: this.state.q, setQ: (e) => this.setState({ q: e.target.value }),
+examples: ['8.8.8.8', '169.254.10.7', 'fe80::1', '2606:4700:4700::1111', '::1'].map((text) => ({ text, pick: () => this.setState({ q: text }) })),
+ok, bad: !ok, error: t ? 'Not a valid address' : 'Waiting for an address', title: '', about: '', facts: []
+};
+if (!ok) return base;
+const [title, about, net] = a ? kind4(a) : kind6(b);
+return {
+...base, title, about,
+facts: a
+? [{ k: 'On the internet', v: net }, { k: 'Length', v: '32 bits' }, { k: 'In binary', v: a.map((x) => x.toString(2).padStart(8, '0')).join(' ') }]
+: [{ k: 'On the internet', v: net }, { k: 'Short form', v: short(b) }, { k: 'Full form', v: b.map((x) => x.toString(16).padStart(4, '0')).join(':') }]
+};
+}
+}
+start(Component);
+</script>
+</body>
+</html>
