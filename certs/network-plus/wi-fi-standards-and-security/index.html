@@ -2,6 +2,8 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wi-Fi standards and security | Danilo Piga</title>
 <meta name="description" content="Every generation of Wi-Fi so far, and how to keep people out of yours.">
@@ -164,29 +166,7 @@ input::placeholder{color:#0d5a2c;opacity:1}
 </div>
 <div style="background: #0a0a0a; padding: 14px clamp(20px, 2.6vw, 32px); display: flex; flex-wrap: wrap; gap: 12px"><button type="button" onClick="{{ flip }}" style="font: inherit; font-weight: 700; min-height: 48px; padding: 0 22px; border: 0; border-radius: 9px; background: #ffc91a; color: #0a0a0a; cursor: pointer">{{ flipLabel }}</button><button type="button" onClick="{{ next }}" style="font: inherit; font-weight: 700; min-height: 48px; padding: 0 22px; border: 2px solid #ffffff; border-radius: 9px; background: transparent; color: #ffffff; cursor: pointer">Next card</button></div>
 </script>
-<script>
-/* The lookup entries (e) and flashcards (q) for this page. Edit the words here. */
-const DATA = {
-  e: [
-    {"name":"WPA3","big":"WPA3","text":"The current standard. Much harder to break by guessing passwords.","facts":[["Arrived","2018"],["Required for","Wi-Fi on 6 GHz"]]},
-    {"name":"WPA2","big":"WPA2","text":"Still everywhere and still acceptable, as long as the password is long.","facts":[["Encryption","AES"],["Weak spot","Captured logins can be guessed offline"]]},
-    {"name":"SAE","big":"SAE","text":"Simultaneous Authentication of Equals. How WPA3 checks your password without giving attackers anything to guess against.","facts":[["Replaces","The shared key exchange in WPA2"]]},
-    {"name":"Forward secrecy","big":"Forward secrecy","text":"If your password leaks later, traffic recorded earlier stays unreadable.","facts":[["Part of","WPA3"]]},
-    {"name":"PMF","big":"Protected Management Frames","text":"Stops someone faking the messages that kick devices off your network.","facts":[["In WPA3","Always on"]]},
-    {"name":"Enhanced Open","big":"Enhanced Open","text":"Encrypts public Wi-Fi with no password. It protects your data, but does not prove who runs the network.","facts":[["Uses","OWE"],["Good to know","A separate standard from WPA3"]]},
-    {"name":"CSMA/CA","big":"CSMA/CA","text":"Devices listen before they talk, to avoid collisions in the air.","facts":[["Compare","Old Ethernet spotted collisions after they happened"]]},
-    {"name":"MIMO","big":"MIMO","text":"Several antennas send several streams at once. MU-MIMO serves several devices together.","facts":[["Arrived","Wi-Fi 4"]]}
-  ],
-  q: [
-    ["Which security standard is current?","WPA3."],
-    ["What does SAE protect against?","Guessing passwords offline from a captured login."],
-    ["Which standard is Wi-Fi 7?","802.11be."],
-    ["Does Enhanced Open need a password?","No. It encrypts traffic without one."],
-    ["What do devices do under CSMA/CA?","Listen before sending, to avoid collisions."]
-  ],
-  s: false
-};
-</script>
+<script src="page.js"></script>
 <script src="../../../assets/site.js"></script>
 <script src="../../../assets/topic.js"></script>
 </body>

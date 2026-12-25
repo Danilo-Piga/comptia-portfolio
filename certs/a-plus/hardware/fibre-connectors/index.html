@@ -2,6 +2,8 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fibre connectors | Danilo Piga</title>
 <meta name="description" content="Three connectors cover most fibre links. Each one locks in a different way.">
@@ -159,23 +161,7 @@ input::placeholder{color:#0d5a2c;opacity:1}
 </div>
 <div style="background: #0a0a0a; padding: 14px clamp(20px, 2.6vw, 32px); display: flex; flex-wrap: wrap; gap: 12px"><button type="button" onClick="{{ flip }}" style="font: inherit; font-weight: 700; min-height: 48px; padding: 0 22px; border: 0; border-radius: 9px; background: #ffc91a; color: #0a0a0a; cursor: pointer">{{ flipLabel }}</button><button type="button" onClick="{{ next }}" style="font: inherit; font-weight: 700; min-height: 48px; padding: 0 22px; border: 2px solid #ffffff; border-radius: 9px; background: transparent; color: #ffffff; cursor: pointer">Next card</button></div>
 </script>
-<script>
-/* The lookup entries (e) and flashcards (q) for this page. Edit the words here. */
-const DATA = {
-  e: [
-    {"name":"ST","big":"Straight tip","text":"Round, with a bayonet lock like some light bulbs.","facts":[["To connect","Push and twist"],["Seen in","Older networks"]]},
-    {"name":"SC","big":"Subscriber connector","text":"Square and simple. Also called square or standard connector.","facts":[["To connect","Push until it clicks"],["To remove","Pull"]]},
-    {"name":"LC","big":"Lucent connector","text":"About half the size of SC, with a clip like a network plug. Often sold in pairs.","facts":[["To connect","Push until it clicks"],["To remove","Press the clip and pull"]]}
-  ],
-  q: [
-    ["Which fibre connector do you push and twist?","ST, straight tip."],
-    ["Which connector is best when space is tight?","LC. It is about half the size of SC."],
-    ["Which connector is square and pushes on?","SC, subscriber connector."],
-    ["Why should you never look into a fibre?","The light is infrared, so you cannot see it, and it can damage your eyes."]
-  ],
-  s: false
-};
-</script>
+<script src="page.js"></script>
 <script src="../../../../assets/site.js"></script>
 <script src="../../../../assets/topic.js"></script>
 </body>

@@ -46,11 +46,17 @@ Then open http://localhost:8000.
 | --- | --- |
 | Email, LinkedIn and GitHub links | `assets/contact.js` |
 | Text, tables and cards | the page's `index.html`, straight in the HTML |
-| Lookup answers and flashcards on a topic page | `DATA`, near the end of that page |
-| Ports in the port lookup and quiz | the list near the end of the port numbers page. Update its table too |
+| Lookup answers and flashcards on a topic page | `DATA`, in the `page.js` file beside that page |
+| Ports in the port lookup and quiz | the list in the port numbers `page.js`. Update the table in its `index.html` too |
 | How the lookup screen works on topic pages | `assets/topic.js` |
 
 The Contact section stays hidden until `assets/contact.js` has at least one link in it.
+
+## Security
+
+Every page carries a Content Security Policy: only scripts, fonts and images from this site can load, and forms are blocked. Scripts written inside a page will not run, so put new code in a `.js` file. If you edit the script in `404.html`, its `sha256-` value needs updating too.
+
+There are no cookies, no tracking and no logins. Anything in this repository is public, including its history, so never commit passwords, keys or private details.
 
 ## Folders
 

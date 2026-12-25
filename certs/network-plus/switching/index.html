@@ -2,6 +2,8 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Switching | Danilo Piga</title>
 <meta name="description" content="How a switch learns who is where, and how it stops traffic going round in circles.">
@@ -167,25 +169,7 @@ input::placeholder{color:#0d5a2c;opacity:1}
 </div>
 <div style="background: #0a0a0a; padding: 14px clamp(20px, 2.6vw, 32px); display: flex; flex-wrap: wrap; gap: 12px"><button type="button" onClick="{{ flip }}" style="font: inherit; font-weight: 700; min-height: 48px; padding: 0 22px; border: 0; border-radius: 9px; background: #ffc91a; color: #0a0a0a; cursor: pointer">{{ flipLabel }}</button><button type="button" onClick="{{ next }}" style="font: inherit; font-weight: 700; min-height: 48px; padding: 0 22px; border: 2px solid #ffffff; border-radius: 9px; background: transparent; color: #ffffff; cursor: pointer">Next card</button></div>
 </script>
-<script>
-/* The lookup entries (e) and flashcards (q) for this page. Edit the words here. */
-const DATA = {
-  e: [
-    {"name":"Blocking","big":"Blocking","text":"The port is connected but held back, in case it would create a loop.","facts":[["Learns MACs","No"],["Forwards","No"]]},
-    {"name":"Listening","big":"Listening","text":"The switches compare notes and agree which ports should be open.","facts":[["Learns MACs","No"],["Forwards","No"],["Lasts","15 seconds"]]},
-    {"name":"Learning","big":"Learning","text":"The port starts filling in its MAC address table.","facts":[["Learns MACs","Yes"],["Forwards","No"],["Lasts","15 seconds"]]},
-    {"name":"Forwarding","big":"Forwarding","text":"Open for business. A port only stays here if it is safe from loops.","facts":[["Learns MACs","Yes"],["Forwards","Yes"]]}
-  ],
-  q: [
-    ["What does a switch do with an unknown address?","It floods the frame out of every port except the one it came in on."],
-    ["Which switching mode checks the whole frame?","Store and forward."],
-    ["How many port states does RSTP have?","Three: discarding, learning and forwarding."],
-    ["What is another name for the MAC address table?","The CAM table, for content addressable memory."],
-    ["What does spanning tree prevent?","Loops between switches."]
-  ],
-  s: true
-};
-</script>
+<script src="page.js"></script>
 <script src="../../../assets/site.js"></script>
 <script src="../../../assets/topic.js"></script>
 </body>

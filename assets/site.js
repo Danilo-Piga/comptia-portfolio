@@ -4,7 +4,7 @@
    {{ name }} prints a value, <sc-if> shows or hides, <sc-for> repeats. */
 (function (root) {
   const read = (scope, path) => path.split('.').reduce((o, k) => (o == null ? o : o[k]), scope);
-  const safe = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const safe = (v) => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
   function render(tpl, scope, actions) {
     let out = '', at = 0, m;

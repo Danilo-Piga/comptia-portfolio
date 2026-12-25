@@ -2,6 +2,8 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Danilo Piga | CompTIA A+ certified</title>
 <meta name="description" content="Danilo Piga is CompTIA A+ certified, with a background in full-stack software engineering and motion design. Study notes, network tools and what comes next.">
@@ -507,23 +509,7 @@ SSH, encrypted<div aria-hidden="true" style="position: absolute; inset: 0; backg
 </div>
 </script>
 <script src="assets/site.js"></script>
-<script>
-class Component extends Live {
-constructor() { super(); this.state = { cert: 1 }; }
-renderVals() {
-const pick = this.state.cert;
-const names = ['A+', 'Network+', 'Later'];
-const L = [['Status: passed', '20 topics on file'], ['Starts: January 2027', 'Loading Network+'], ['After Network+', 'Security+, then CySA+']][pick];
-return {
-certs: names.map((n, i) => ({ label: i === pick ? '[' + n + ']' : n, on: i === pick, fg: i === pick ? '#030a05' : 'var(--ph)', bg: i === pick ? 'var(--ph)' : 'transparent', pick: () => this.setState({ cert: i }) })),
-line1: L[0], line2: L[1],
-barLeft: '0%', barWidth: ['100%', '28%', '6%'][pick],
-barAnim: pick === 1 ? 'slide 1.8s steps(14) infinite alternate' : 'none'
-};
-}
-}
-start(Component);
-</script>
+<script src="page.js"></script>
 <script src="assets/contact.js"></script>
 </body>
 </html>

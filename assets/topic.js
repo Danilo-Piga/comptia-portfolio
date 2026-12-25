@@ -1,5 +1,5 @@
 /* Runs the lookup screen and flashcards on the A+ topic, Network+ and Resources pages.
-   The words come from DATA, at the end of each page. */
+   The words come from DATA, in the page.js file beside each page. */
 class Component extends Live {
 constructor(props) { super(props); this.state = { i: 0, q: '', card: 0, open: false }; }
 renderVals() {

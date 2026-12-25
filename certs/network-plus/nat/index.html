@@ -2,6 +2,8 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NAT | Danilo Piga</title>
 <meta name="description" content="Network Address Translation lets a whole building share a few public addresses.">
@@ -165,24 +167,7 @@ input::placeholder{color:#0d5a2c;opacity:1}
 </div>
 <div style="background: #0a0a0a; padding: 14px clamp(20px, 2.6vw, 32px); display: flex; flex-wrap: wrap; gap: 12px"><button type="button" onClick="{{ flip }}" style="font: inherit; font-weight: 700; min-height: 48px; padding: 0 22px; border: 0; border-radius: 9px; background: #ffc91a; color: #0a0a0a; cursor: pointer">{{ flipLabel }}</button><button type="button" onClick="{{ next }}" style="font: inherit; font-weight: 700; min-height: 48px; padding: 0 22px; border: 2px solid #ffffff; border-radius: 9px; background: transparent; color: #ffffff; cursor: pointer">Next card</button></div>
 </script>
-<script>
-/* The lookup entries (e) and flashcards (q) for this page. Edit the words here. */
-const DATA = {
-  e: [
-    {"name":"1","big":"Leaving home","text":"Your laptop asks for a web page using its private address.","facts":[["From","192.168.1.20"],["To","The web server"]]},
-    {"name":"2","big":"The swap","text":"The router replaces the private address with a public one and makes a note of it.","facts":[["From","203.0.113.5"],["Noted","192.168.1.20 and its port"]]},
-    {"name":"3","big":"The reply","text":"The web server answers the only address it has seen.","facts":[["To","203.0.113.5"]]},
-    {"name":"4","big":"Back again","text":"The router checks its notes and passes the reply to the right laptop.","facts":[["To","192.168.1.20"]]}
-  ],
-  q: [
-    ["Which type of NAT lets many devices share one address?","PAT, also called overload."],
-    ["What does the access list do in NAT?","It says which private addresses may be translated."],
-    ["What tells devices apart when they share an address?","The port number."],
-    ["Why was NAT needed?","There are not enough IPv4 addresses to go round."]
-  ],
-  s: true
-};
-</script>
+<script src="page.js"></script>
 <script src="../../../assets/site.js"></script>
 <script src="../../../assets/topic.js"></script>
 </body>

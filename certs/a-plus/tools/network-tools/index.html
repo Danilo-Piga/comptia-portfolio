@@ -2,6 +2,8 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Network tools | Danilo Piga</title>
 <meta name="description" content="The kit for making cables, finding cables and proving which one is broken.">
@@ -163,30 +165,7 @@ input::placeholder{color:#0d5a2c;opacity:1}
 </div>
 <div style="background: #0a0a0a; padding: 14px clamp(20px, 2.6vw, 32px); display: flex; flex-wrap: wrap; gap: 12px"><button type="button" onClick="{{ flip }}" style="font: inherit; font-weight: 700; min-height: 48px; padding: 0 22px; border: 0; border-radius: 9px; background: #ffc91a; color: #0a0a0a; cursor: pointer">{{ flipLabel }}</button><button type="button" onClick="{{ next }}" style="font: inherit; font-weight: 700; min-height: 48px; padding: 0 22px; border: 2px solid #ffffff; border-radius: 9px; background: transparent; color: #ffffff; cursor: pointer">Next card</button></div>
 </script>
-<script>
-/* The lookup entries (e) and flashcards (q) for this page. Edit the words here. */
-const DATA = {
-  e: [
-    {"name":"Crimper","big":"Crimper","text":"Presses a plug onto the end of a cable and pushes the contacts through the wires.","facts":[["Use it to","Make network cables"]]},
-    {"name":"Stripper","big":"Cable stripper","text":"Removes the outer jacket without nicking the wires inside.","facts":[["Use it","Before crimping or punching down"]]},
-    {"name":"Punch-down","big":"Punch-down tool","text":"Pushes each wire into a block and trims the end in one go.","facts":[["Use it for","Patch panels and wall sockets"],["Blocks","66 and 110"]]},
-    {"name":"Tester","big":"Cable tester","text":"Checks that every wire reaches the right pin at the other end.","facts":[["Finds","Breaks and crossed wires"],["Cannot find","Interference or weak signal"]]},
-    {"name":"Toner probe","big":"Tone generator and probe","text":"Puts a sound on one end of a cable so you can follow it to the other.","facts":[["Use it to","Find one cable among hundreds"]]},
-    {"name":"Wi-Fi analyser","big":"Wi-Fi analyser","text":"Shows nearby networks, their channels and signal strength.","facts":[["Finds","Crowded channels and dead spots"]]},
-    {"name":"Loopback","big":"Loopback plug","text":"Sends a port’s signal straight back to itself.","facts":[["Use it to","Prove whether the port works"]]},
-    {"name":"Tap","big":"Network tap","text":"Sits in the middle of a link and copies traffic to another device.","facts":[["Use it to","Capture packets"]]},
-    {"name":"Port mirror","big":"Port mirror","text":"A switch setting that copies traffic from one port to another. Also called SPAN.","facts":[["Needs","A managed switch, but no extra hardware"]]}
-  ],
-  q: [
-    ["Which tool finds one cable in a messy bundle?","A tone generator and probe."],
-    ["Which tool checks for crossed wires?","A cable tester."],
-    ["Which tool puts wires into a patch panel?","A punch-down tool."],
-    ["What does a loopback plug test?","Whether a port can send and receive."],
-    ["What is another name for port mirroring?","SPAN, switched port analyser."]
-  ],
-  s: false
-};
-</script>
+<script src="page.js"></script>
 <script src="../../../../assets/site.js"></script>
 <script src="../../../../assets/topic.js"></script>
 </body>
